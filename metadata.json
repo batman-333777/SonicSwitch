@@ -1,0 +1,6 @@
+{
+  "name": "SonicSwitch",
+  "description": "Precision studio audio equalizer, AutoEq hardware calibration, and community DSP preset vault.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,575 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-high": "#282a30",
+          "primary-container": "#00f0ff",
+          "on-error-container": "#ffdad6",
+          "primary-fixed": "#7df4ff",
+          "on-error": "#690005",
+          "secondary": "#dfb7ff",
+          "tertiary-container": "#00f982",
+          "surface-tint": "#00dbe9",
+          "inverse-surface": "#e2e2ea",
+          "on-primary": "#00363a",
+          "secondary-fixed": "#f1daff",
+          "on-primary-fixed": "#002022",
+          "surface-container": "#1d2025",
+          "secondary-fixed-dim": "#dfb7ff",
+          "on-background": "#e2e2ea",
+          "on-primary-fixed-variant": "#004f54",
+          "surface-dim": "#111319",
+          "error-container": "#93000a",
+          "surface-container-lowest": "#0c0e13",
+          "primary-fixed-dim": "#00dbe9",
+          "inverse-on-surface": "#2e3036",
+          "on-secondary-container": "#f7e6ff",
+          "outline": "#849495",
+          "primary": "#dbfcff",
+          "outline-variant": "#3b494b",
+          "tertiary-fixed": "#61ff97",
+          "on-tertiary": "#003919",
+          "tertiary": "#daffdd",
+          "tertiary-fixed-dim": "#00e476",
+          "on-secondary-fixed-variant": "#6b00b0",
+          "on-surface": "#e2e2ea",
+          "on-secondary": "#4b007e",
+          "surface-container-highest": "#33353b",
+          "surface-bright": "#37393f",
+          "on-tertiary-fixed": "#00210c",
+          "on-tertiary-fixed-variant": "#005227",
+          "on-secondary-fixed": "#2d004f",
+          "background": "#111319",
+          "inverse-primary": "#006970",
+          "surface-container-low": "#191c21",
+          "on-tertiary-container": "#006d35",
+          "secondary-container": "#9d05ff",
+          "surface-variant": "#33353b",
+          "error": "#ffb4ab",
+          "on-primary-container": "#006970",
+          "on-surface-variant": "#b9cacb",
+          "surface": "#111319"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.5rem",
+          "lg": "0.75rem",
+          "xl": "1rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "space-md": "1rem",
+          "gutter-sm": "1rem",
+          "space-sm": "0.5rem",
+          "margin-sm": "1.25rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "margin": "1rem",
+          "gutter": "1rem"
+        },
+        "fontFamily": {
+          "headline-sm": ["Space Grotesk"],
+          "headline-lg-mobile": ["Space Grotesk"],
+          "display-mobile": ["Space Grotesk"],
+          "display": ["Space Grotesk"],
+          "headline-md": ["Space Grotesk"],
+          "body-md": ["Space Grotesk"],
+          "label-md": ["Space Mono"],
+          "label-lg": ["Space Mono"],
+          "label-sm": ["Space Mono"],
+          "headline-lg": ["Space Grotesk"],
+          "body-lg": ["Space Grotesk"],
+          "body-sm": ["Space Grotesk"]
+        }
+      }
+    }
+  };</script><style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        background-color: #0c0e13;
+        color: #e2e2ea;
+      }
+      body {
+        overscroll-behavior: none;
+        min-height: max(884px, 100dvh);
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    
+    /* Futuristic Glass Sheen & Glow Utilities */
+    .glass-panel {
+      background: rgba(22, 25, 33, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .glass-panel-cyan {
+      background: rgba(18, 26, 36, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(0, 240, 255, 0.25);
+    }
+    .glass-button {
+      background: rgba(35, 39, 50, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style></head><body class="bg-[#0c0e13] font-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-fixed relative overflow-x-hidden">
+<!-- Ambient Glowing Colored Orbs for Glassmorphism Depth -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-16 -left-20 w-80 h-80 rounded-full bg-primary-container/15 blur-[100px]"></div>
+<div class="absolute top-[28%] -right-24 w-88 h-88 rounded-full bg-secondary-container/20 blur-[110px]"></div>
+<div class="absolute top-[60%] -left-24 w-80 h-80 rounded-full bg-cyan-600/12 blur-[120px]"></div>
+<div class="absolute -bottom-20 right-0 w-96 h-96 rounded-full bg-purple-600/15 blur-[120px]"></div>
+</div>
+<!-- Sleek Frosted Glass Header -->
+<header class="fixed top-0 inset-x-0 z-50 bg-[#111319]/70 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.6)] pt-safe">
+<div class="h-16 px-margin flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="SonicSwitch Logo" class="h-8 w-auto object-contain shrink-0 drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]" src="https://lh3.googleusercontent.com/aida/ALJJyrDYsmPzF4PH8gsTWTDO4b12JcWqWY1ThWRWVqxZNMjeWINzAGRdixu-LCpQDuprD5tR21f5lOfjYaOT95h2cRqH2KxZ2ztu2jNr40xzwWSnxzJXxWbBD6h6JAK0IDBY9EuWt_-IVLqAEvSoCfLBpM30NvV85bpdxAtP4rs38mG80J7cOUk7WQmOxZ4zfEd8xSgNBOWsAVtgfQ8T20tuPBKPuGw4Z0-qWXra8xp9DRo">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-md text-[18px] tracking-tight text-on-surface font-bold truncate">SonicSwitch</span>
+<span class="hidden sm:inline-block font-label-sm text-label-sm text-primary bg-primary-container/15 border border-primary-container/30 px-1.5 py-0.5 rounded-full">Pro Eq</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_#00f0ff]"></span>
+<span class="font-label-sm text-[10px] text-primary-fixed-dim uppercase tracking-wider">DSP ACTIVE (0.8ms)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button aria-label="Toggle Master DSP Bypass" class="h-9 px-3 rounded-full glass-button active:scale-95 transition-all flex items-center gap-1.5 hover:border-cyan-400/40">
+<span class="material-symbols-outlined text-primary-container text-body-lg drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]">power_settings_new</span>
+<span class="font-label-sm text-[11px] text-on-surface uppercase tracking-wider font-semibold">BYPASS</span>
+</button>
+<div class="p-0.5 rounded-full ring-1 ring-white/20 shadow-[0_0_12px_rgba(0,240,255,0.2)]">
+<img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuoaoGe7KlP4EyM9XqS1EoJslIvMiwf6G3kJ9IP8ggm79IUHDM7BQXvlnXzi-xdI3Bm4sz4qqIKUAv6pn5qomlibCiRCIPvVKeUNryJ-5Y8XsI2D7k5B9FSj5OjdHKy4_neQWLb63YHxH_CAJIwHKZg7gY7Gwkhmsejg_jlcuO-OXs1gO2ZVV7JPZQMg5KiFxd7kFdF0_68V0CAMCkXS1tPs7bL8LDbgUWZsmQyg">
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col relative w-full pt-16 pb-24 z-10"><div class="flex flex-col w-full pb-6 px-margin gap-space-md">
+<!-- Top Telemetry & Acoustic Profile Strip -->
+<div class="w-full flex items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-1">
+<button class="px-3.5 py-1.5 rounded-full bg-secondary-container/25 border border-secondary/40 text-primary-fixed font-label-sm text-[11px] uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_16px_rgba(157,5,255,0.35)] backdrop-blur-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping shadow-[0_0_8px_#00f0ff]"></span>
+          Master Studio Reference
+        </button>
+<button class="px-3.5 py-1.5 rounded-full glass-button text-on-surface-variant hover:text-on-surface font-label-sm text-[11px] uppercase tracking-wider active:scale-95 transition-all">
+          Acoustic Air
+        </button>
+<button class="px-3.5 py-1.5 rounded-full glass-button text-on-surface-variant hover:text-on-surface font-label-sm text-[11px] uppercase tracking-wider active:scale-95 transition-all">
+          Vocal Warmth
+        </button>
+</div>
+<div class="flex items-center gap-1.5 glass-button px-2.5 py-1 rounded-full shrink-0 border border-primary-container/20">
+<span class="material-symbols-outlined text-primary-container text-body-sm drop-shadow-[0_0_6px_#00f0ff]" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+<span class="font-label-sm text-[10px] text-primary-fixed-dim font-bold tracking-wider">32-BIT FLOAT</span>
+</div>
+</div>
+<!-- Frosted Glass Spectrum Analyzer & Interactive Parametric Spline Curve Deck -->
+<div class="w-full glass-panel-cyan rounded-lg p-space-sm relative overflow-hidden flex flex-col gap-2">
+<!-- Specular top highlight line -->
+<div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-container/40 to-transparent"></div>
+<!-- Graph Header Telemetry -->
+<div class="flex items-center justify-between text-on-surface-variant z-10 px-1">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-[10px] tracking-widest text-primary-container drop-shadow-[0_0_6px_rgba(0,240,255,0.5)] font-bold">FFT ANALYZER</span>
+<span class="text-xs text-outline-variant">•</span>
+<span class="font-label-sm text-[10px] text-tertiary-fixed-dim drop-shadow-[0_0_6px_rgba(0,249,130,0.4)]">LIVE PEAK: -0.3 dB</span>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-[10px]">
+<span class="flex items-center gap-1"><span class="w-2 h-0.5 bg-primary-container shadow-[0_0_6px_#00f0ff]"></span>TARGET</span>
+<span class="flex items-center gap-1"><span class="w-2 h-0.5 bg-secondary shadow-[0_0_6px_#dfb7ff]"></span>POST-DSP</span>
+</div>
+</div>
+<!-- Canvas / SVG Area -->
+<div class="relative w-full h-44 rounded-md bg-[#0a0d14]/70 border border-white/5 overflow-hidden backdrop-blur-inner">
+<!-- Decibel Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-2 px-3 pointer-events-none opacity-30">
+<div class="flex justify-between items-center text-on-surface text-[9px] font-label-sm">
+<span>+12 dB</span><span class="w-full mx-2 h-px bg-white/10"></span><span>+12</span>
+</div>
+<div class="flex justify-between items-center text-on-surface text-[9px] font-label-sm">
+<span>+6 dB</span><span class="w-full mx-2 h-px bg-white/10"></span><span>+6</span>
+</div>
+<div class="flex justify-between items-center text-primary-fixed-dim text-[9px] font-label-sm opacity-80">
+<span class="text-primary-container drop-shadow-[0_0_4px_#00f0ff]">0 dB [DETENT]</span><span class="w-full mx-2 h-px bg-primary-container/40 shadow-[0_0_4px_#00f0ff]"></span><span>0</span>
+</div>
+<div class="flex justify-between items-center text-on-surface text-[9px] font-label-sm">
+<span>-6 dB</span><span class="w-full mx-2 h-px bg-white/10"></span><span>-6</span>
+</div>
+<div class="flex justify-between items-center text-on-surface text-[9px] font-label-sm">
+<span>-12 dB</span><span class="w-full mx-2 h-px bg-white/10"></span><span>-12</span>
+</div>
+</div>
+<!-- Real-Time FFT Spectral Bars with Neon Gradients -->
+<div class="absolute inset-x-0 bottom-0 h-32 flex items-end justify-between px-4 gap-1 opacity-50 pointer-events-none">
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-16 animate-pulse shadow-[0_0_6px_rgba(0,240,255,0.4)]"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-24 shadow-[0_0_6px_rgba(0,240,255,0.4)]"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-28 animate-pulse shadow-[0_0_8px_rgba(0,240,255,0.5)]"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-20 shadow-[0_0_6px_rgba(0,240,255,0.4)]"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-14"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-18 animate-pulse shadow-[0_0_6px_rgba(0,240,255,0.4)]"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-24 shadow-[0_0_6px_rgba(0,240,255,0.4)]"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-28 shadow-[0_0_8px_rgba(0,240,255,0.5)]"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-20 animate-pulse"></div>
+<div class="w-1.5 rounded-t bg-gradient-to-t from-secondary-container via-purple-500 to-primary-container h-12"></div>
+</div>
+<!-- SVG EQ Spline & Area Shading with Neon Glow Filters -->
+<svg class="absolute inset-0 w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 500 176">
+<defs>
+<linearGradient id="glassEqGlow" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00f0ff" stop-opacity="0.38"></stop>
+<stop offset="45%" stop-color="#9d05ff" stop-opacity="0.18"></stop>
+<stop offset="100%" stop-color="#00f0ff" stop-opacity="0.0"></stop>
+</linearGradient>
+<filter height="140%" id="neonCurveGlow" width="140%" x="-20%" y="-20%">
+<feGaussianBlur result="blur" stdDeviation="3"></feGaussianBlur>
+<feMerge>
+<feMergeNode in="blur"></feMergeNode>
+<feMergeNode in="SourceGraphic"></feMergeNode>
+</feMerge>
+</filter>
+</defs>
+<!-- Filled spline area -->
+<path d="M 0,105 C 30,105 45,70 70,70 C 105,70 125,95 155,95 C 190,95 210,120 240,120 C 275,120 300,75 330,75 C 365,75 390,50 425,50 C 455,50 475,80 500,80 L 500,176 L 0,176 Z" fill="url(#glassEqGlow)"></path>
+<!-- Glow curve duplicate -->
+<path d="M 0,105 C 30,105 45,70 70,70 C 105,70 125,95 155,95 C 190,95 210,120 240,120 C 275,120 300,75 330,75 C 365,75 390,50 425,50 C 455,50 475,80 500,80" fill="none" filter="url(#neonCurveGlow)" opacity="0.4" stroke="#00f0ff" stroke-linecap="round" stroke-width="5"></path>
+<!-- The Electric Cyan Curve -->
+<path d="M 0,105 C 30,105 45,70 70,70 C 105,70 125,95 155,95 C 190,95 210,120 240,120 C 275,120 300,75 330,75 C 365,75 390,50 425,50 C 455,50 475,80 500,80" fill="none" stroke="#dbfcff" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<!-- Interactive Frequency Touch Nodes with Glass Sheen and Glow Rings -->
+<div class="absolute inset-0 pointer-events-none">
+<div class="absolute left-[14%] top-[39%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary-container shadow-[0_0_16px_#00f0ff,inset_0_0_4px_#fff] flex items-center justify-center ring-2 ring-cyan-400/40">
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+<div class="absolute left-[31%] top-[54%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary-container shadow-[0_0_16px_#00f0ff,inset_0_0_4px_#fff] flex items-center justify-center ring-2 ring-cyan-400/40">
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+<div class="absolute left-[48%] top-[68%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary-container shadow-[0_0_16px_#00f0ff,inset_0_0_4px_#fff] flex items-center justify-center ring-2 ring-cyan-400/40">
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+<div class="absolute left-[66%] top-[42%] -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary-container shadow-[0_0_16px_#00f0ff,inset_0_0_4px_#fff] flex items-center justify-center ring-2 ring-cyan-400/40">
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+<div class="absolute left-[85%] top-[28%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-secondary shadow-[0_0_20px_#dfb7ff,inset_0_0_6px_#fff] flex items-center justify-center animate-pulse ring-2 ring-purple-300/60">
+<div class="w-1.5 h-1.5 rounded-full bg-surface-container-lowest"></div>
+</div>
+</div>
+</div>
+<!-- Frequency Markers Strip -->
+<div class="w-full grid grid-cols-10 text-center font-label-sm text-[10px] text-on-surface-variant/80 pt-1">
+<span>32</span>
+<span>64</span>
+<span>125</span>
+<span>250</span>
+<span>500</span>
+<span>1k</span>
+<span>2k</span>
+<span>4k</span>
+<span class="text-primary-container font-bold drop-shadow-[0_0_6px_#00f0ff]">8k</span>
+<span>16k</span>
+</div>
+</div>
+<!-- Frosted Glass 10 Precision Band Faders Rack -->
+<div class="w-full glass-panel rounded-lg p-space-sm flex flex-col gap-space-sm relative">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-body-md drop-shadow-[0_0_6px_rgba(0,240,255,0.6)]">tune</span>
+<span class="font-headline-md text-body-md text-on-surface font-semibold tracking-wide">Discrete Band Faders</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap justify-end"><div class="flex items-center glass-button p-0.5 rounded-full border border-primary-container/30"><button class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary-container font-label-sm text-[9px] font-bold tracking-wider shadow-[0_0_8px_rgba(0,240,255,0.3)]">PARAMETRIC</button><button class="px-2 py-0.5 rounded-full text-on-surface-variant hover:text-on-surface font-label-sm text-[9px] tracking-wider transition-all">GRAPHIC</button></div><div class="flex items-center gap-1.5 glass-button px-2.5 py-0.5 rounded-full border border-secondary/30 shadow-[0_0_10px_rgba(223,183,255,0.2)]"><span class="font-label-sm text-[10px] text-outline">Q:</span><span class="font-label-sm text-[11px] text-secondary font-bold" id="activeQDisplay">1.41 (Pro)</span></div></div>
+</div>
+<!-- Horizontal Scrollable Matrix of 10 Faders -->
+<div class="flex items-end justify-between gap-1 overflow-x-auto no-scrollbar py-2 px-1"><div class="flex flex-col items-end justify-between h-32 py-1 pr-1 mb-6 shrink-0 pointer-events-none select-none font-label-sm text-[8px] text-on-surface-variant/60"><div class="flex items-center gap-1"><span>+12</span><span class="w-1.5 h-px bg-white/20"></span></div><div class="flex items-center gap-1"><span>+6</span><span class="w-1 h-px bg-white/10"></span></div><div class="flex items-center gap-1 text-primary-container/80"><span>0</span><span class="w-2 h-px bg-primary-container/50"></span></div><div class="flex items-center gap-1"><span>-6</span><span class="w-1 h-px bg-white/10"></span></div><div class="flex items-center gap-1"><span>-12</span><span class="w-1.5 h-px bg-white/20"></span></div></div>
+<!-- Band 1: 32Hz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-on-surface-variant">+0.0</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-center p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-[#272a33] border border-white/10 flex items-center justify-center shadow-lg active:scale-95 transition-all">
+<div class="w-1.5 h-0.5 bg-primary-container rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">32</span>
+</div>
+<!-- Band 2: 64Hz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-primary-container font-semibold drop-shadow-[0_0_4px_rgba(0,240,255,0.5)]">+3.5</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-start p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-primary-container/30 border border-primary-container/60 mt-7 flex items-center justify-center shadow-[0_0_12px_rgba(0,240,255,0.6)]">
+<div class="w-1.5 h-0.5 bg-primary-container rounded shadow-[0_0_4px_#fff]"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">64</span>
+</div>
+<!-- Band 3: 125Hz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-on-surface-variant">+1.0</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-start p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-[#272a33] border border-white/10 mt-11 flex items-center justify-center shadow-md">
+<div class="w-1.5 h-0.5 bg-primary-container rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">125</span>
+</div>
+<!-- Band 4: 250Hz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-error font-medium drop-shadow-[0_0_4px_rgba(255,180,171,0.4)]">-2.0</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-end p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-error-container/40 border border-error/50 mb-10 flex items-center justify-center shadow-[0_0_8px_rgba(255,180,171,0.3)]">
+<div class="w-1.5 h-0.5 bg-error rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">250</span>
+</div>
+<!-- Band 5: 500Hz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-error font-semibold drop-shadow-[0_0_6px_rgba(255,180,171,0.5)]">-4.5</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-end p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-error-container/40 border border-error/60 mb-5 flex items-center justify-center shadow-[0_0_10px_rgba(255,180,171,0.4)]">
+<div class="w-1.5 h-0.5 bg-error rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">500</span>
+</div>
+<!-- Band 6: 1kHz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-on-surface-variant">+0.0</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-center p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-[#272a33] border border-white/10 flex items-center justify-center shadow-md">
+<div class="w-1.5 h-0.5 bg-primary-container rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">1k</span>
+</div>
+<!-- Band 7: 2kHz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-primary-container drop-shadow-[0_0_4px_rgba(0,240,255,0.4)]">+2.0</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-start p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-[#272a33] border border-cyan-500/30 mt-9 flex items-center justify-center shadow-md">
+<div class="w-1.5 h-0.5 bg-primary-container rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">2k</span>
+</div>
+<!-- Band 8: 4kHz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-primary-container font-semibold drop-shadow-[0_0_6px_rgba(0,240,255,0.6)]">+4.0</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-start p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-primary-container/30 border border-primary-container/70 mt-6 flex items-center justify-center shadow-[0_0_12px_rgba(0,240,255,0.6)]">
+<div class="w-1.5 h-0.5 bg-primary-container rounded shadow-[0_0_4px_#fff]"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">4k</span>
+</div>
+<!-- Band 9: 8kHz (Highlighted Target) -->
+<div class="flex flex-col items-center gap-2 min-w-[34px] group bg-secondary-container/20 py-1 px-0.5 rounded-full border border-secondary/30 shadow-[0_0_16px_rgba(157,5,255,0.3)]">
+<span class="font-label-sm text-[10px] text-secondary font-bold drop-shadow-[0_0_6px_#dfb7ff]">+6.5</span>
+<div class="relative h-32 w-5 bg-[#090b10]/90 rounded-full flex flex-col items-center justify-start p-1 border border-secondary/40 shadow-inner">
+<div class="absolute w-full h-0.5 bg-secondary top-1/2 -translate-y-1/2 shadow-[0_0_6px_#dfb7ff]"></div>
+<div class="w-4 h-7 rounded-full bg-secondary-container border border-secondary mt-3 flex items-center justify-center shadow-[0_0_16px_#dfb7ff]">
+<div class="w-2 h-0.5 bg-white rounded shadow-[0_0_4px_#fff]"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-secondary font-bold drop-shadow-[0_0_6px_#dfb7ff]">8k</span>
+</div>
+<!-- Band 10: 16kHz -->
+<div class="flex flex-col items-center gap-2 min-w-[32px] group">
+<span class="font-label-sm text-[10px] text-primary-container drop-shadow-[0_0_4px_rgba(0,240,255,0.4)]">+3.0</span>
+<div class="relative h-32 w-5 bg-[#090b10]/80 rounded-full flex flex-col items-center justify-start p-1 border border-white/5 shadow-inner">
+<div class="absolute w-full h-0.5 bg-primary-container/30 top-1/2 -translate-y-1/2"></div>
+<div class="w-3.5 h-6 rounded-full bg-[#272a33] border border-cyan-500/30 mt-8 flex items-center justify-center shadow-md">
+<div class="w-1.5 h-0.5 bg-primary-container rounded"></div>
+</div>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface">16k</span>
+</div>
+</div>
+</div>
+<!-- Advanced Studio DSP Modular Rack (Frosted Glass Modules) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm w-full">
+<!-- Module 1: Preamp Limiter with Peak Meter -->
+<div class="glass-panel rounded-lg p-space-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shadow-[0_0_8px_#00f982]"></span>
+<span class="font-label-md text-[11px] uppercase text-on-surface font-semibold tracking-wider">True-Peak Limiter</span>
+</div>
+<div class="flex items-center gap-1.5"><span class="font-label-sm text-[10px] glass-button px-2 py-0.5 rounded text-primary-fixed-dim border border-primary-container/30">PREAMP +0.0 dB</span><span class="font-label-sm text-[10px] glass-button px-2 py-0.5 rounded text-tertiary-fixed-dim border border-tertiary-container/30 shadow-[0_0_8px_rgba(0,249,130,0.2)]">-0.1 dBTP</span></div>
+</div>
+<!-- Limiter Meter Graph Bar -->
+<div class="flex flex-col gap-1.5 py-1">
+<div class="flex justify-between text-on-surface-variant font-label-sm text-[9px]">
+<span>GR: 0.0dB</span>
+<span class="text-tertiary-container font-semibold drop-shadow-[0_0_4px_#00f982]">TRANSPARENT</span>
+<span>OUT: -0.4dB</span>
+</div>
+<div class="w-full h-2.5 bg-[#090b10]/90 rounded-full overflow-hidden flex p-0.5 border border-white/5">
+<div class="h-full bg-gradient-to-r from-tertiary-container via-primary-container to-secondary rounded-full w-[82%] shadow-[0_0_12px_rgba(0,240,255,0.8)]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Auto-Gain Makeup</span>
+<button class="w-11 h-6 bg-primary-container rounded-full p-1 flex items-center justify-end transition-all shadow-[0_0_12px_rgba(0,240,255,0.7)]" id="autoGainBtn">
+<div class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm"></div>
+</button>
+</div>
+</div>
+<!-- Module 2: Parametric Q & Low-Cut Rumble Filter -->
+<div class="glass-panel rounded-lg p-space-sm flex flex-col justify-between gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-body-lg drop-shadow-[0_0_6px_#dfb7ff]">filter_alt</span>
+<span class="font-label-md text-[11px] uppercase text-on-surface font-semibold tracking-wider">Acoustic Filters</span>
+</div>
+<span class="font-label-sm text-[10px] text-outline-variant">STAGE 1</span>
+</div>
+<!-- Quick Knobs Row -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<!-- 80Hz Low-Cut Toggle Button -->
+<button class="flex flex-col items-start justify-center p-2 rounded glass-button hover:border-cyan-400/40 transition-all text-left group" id="rumbleCutBtn">
+<div class="flex items-center justify-between w-full">
+<span class="font-label-sm text-[10px] text-primary-container font-semibold drop-shadow-[0_0_4px_#00f0ff]">HPF 80Hz</span>
+<span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#00f0ff]"></span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Rumble Cut</span>
+</button>
+<!-- Q-Width Selector -->
+<button class="flex flex-col items-start justify-center p-2 rounded glass-button hover:border-purple-400/40 transition-all text-left" id="qFactorCycleBtn">
+<div class="flex items-center justify-between w-full">
+<span class="font-label-sm text-[10px] text-secondary font-semibold drop-shadow-[0_0_4px_#dfb7ff]">Q-FACTOR</span>
+<span class="font-label-sm text-[9px] text-on-secondary-container bg-secondary-container/40 border border-secondary/30 px-1 rounded">WIDE</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Bell Curve</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Studio Driver & Latency Stats Bar (Translucent Pill) -->
+<div class="w-full glass-panel rounded-lg px-space-md py-2.5 flex items-center justify-between border border-white/5">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary-container text-body-md shrink-0 drop-shadow-[0_0_6px_#00f0ff]">speed</span>
+<p class="font-label-sm text-[10px] text-on-surface-variant truncate">
+          Buffer: <span class="text-primary-container font-semibold">64 samples (1.1ms)</span> • Windows APO / Android DynamicsProcessing Native Driver • <span class="text-tertiary-fixed-dim">0 Overflows</span>
+</p>
+</div>
+<div class="flex items-center gap-1.5 shrink-0 ml-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shadow-[0_0_8px_#00f982]"></span>
+<span class="font-label-sm text-[10px] text-tertiary-fixed-dim font-bold tracking-wider">LOCKED</span>
+</div>
+</div>
+<!-- Master Presets & Studio Export Action Dock (Frosted Glass Panel) -->
+<div class="w-full glass-panel rounded-lg p-space-sm flex flex-col gap-space-xs">
+<div class="grid grid-cols-3 gap-2">
+<!-- Save Custom -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded glass-button hover:border-cyan-400/40 text-on-surface transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-primary-container text-body-lg mb-0.5 group-hover:drop-shadow-[0_0_8px_#00f0ff]">bookmark_add</span>
+<span class="font-label-sm text-[11px]">Save Preset</span>
+</button>
+<!-- Reset Flat -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded glass-button hover:border-white/20 text-on-surface transition-all active:scale-95" id="resetFlatBtn">
+<span class="material-symbols-outlined text-on-surface-variant text-body-lg mb-0.5">restart_alt</span>
+<span class="font-label-sm text-[11px]">Flat 0dB</span>
+</button>
+<!-- Export APO -->
+<button class="flex flex-col items-center justify-center p-2.5 rounded bg-secondary-container/25 hover:bg-secondary-container/40 border border-secondary/40 text-secondary transition-all active:scale-95 shadow-[0_0_14px_rgba(157,5,255,0.25)]">
+<span class="material-symbols-outlined text-secondary text-body-lg mb-0.5 drop-shadow-[0_0_6px_#dfb7ff]">file_download</span>
+<span class="font-label-sm text-[11px] font-semibold">Export APO</span>
+</button>
+</div>
+<!-- Active Hardware Confirmation Toast/Notification Micro-Tile -->
+<div class="flex items-center justify-between px-2.5 py-1.5 mt-1 bg-[#090b10]/60 border border-white/5 rounded">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary-container text-body-sm shrink-0 drop-shadow-[0_0_4px_#00f0ff]">check_circle</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant truncate">Active Sync: Sennheiser HD 650 Harman Target</span>
+</div>
+<span class="font-label-sm text-[10px] text-primary-fixed-dim underline cursor-pointer shrink-0 ml-2 hover:text-primary-container">Re-calibrate</span>
+</div>
+</div>
+</div>
+<script>
+    // Dynamic Micro-Interactions for Studio EQ Controls
+    const autoGainBtn = document.getElementById('autoGainBtn');
+    let autoGainActive = true;
+    if(autoGainBtn) {
+      autoGainBtn.addEventListener('click', () => {
+        autoGainActive = !autoGainActive;
+        if(autoGainActive) {
+          autoGainBtn.className = "w-11 h-6 bg-primary-container rounded-full p-1 flex items-center justify-end transition-all shadow-[0_0_12px_rgba(0,240,255,0.7)]";
+        } else {
+          autoGainBtn.className = "w-11 h-6 glass-button rounded-full p-1 flex items-center justify-start transition-all";
+        }
+      });
+    }
+
+    const rumbleCutBtn = document.getElementById('rumbleCutBtn');
+    let rumbleCutActive = true;
+    if(rumbleCutBtn) {
+      rumbleCutBtn.addEventListener('click', () => {
+        rumbleCutActive = !rumbleCutActive;
+        const indicator = rumbleCutBtn.querySelector('span:last-child');
+        if(rumbleCutActive) {
+          indicator.className = "w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_#00f0ff]";
+        } else {
+          indicator.className = "w-2 h-2 rounded-full bg-outline-variant";
+        }
+      });
+    }
+
+    const qFactorCycleBtn = document.getElementById('qFactorCycleBtn');
+    const activeQDisplay = document.getElementById('activeQDisplay');
+    const qModes = ["1.41 (Pro)", "0.71 (Wide)", "2.80 (Sharp)"];
+    let qIdx = 0;
+    if(qFactorCycleBtn && activeQDisplay) {
+      qFactorCycleBtn.addEventListener('click', () => {
+        qIdx = (qIdx + 1) % qModes.length;
+        activeQDisplay.textContent = qModes[qIdx];
+      });
+    }
+  </script></main>
+<!-- Sleek Frosted Glass Bottom Navigation Chrome -->
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#0c0e13]/70 backdrop-blur-2xl border-t border-white/[0.08] shadow-[0_-8px_32px_rgba(0,0,0,0.8)]">
+<div class="flex justify-around items-center h-20 px-gutter">
+<a class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="quick-tuner" href="#">
+<span class="material-symbols-outlined text-headline-md">tune</span>
+<span class="font-label-sm text-[10px]">Tuner</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="hardware" href="#">
+<span class="material-symbols-outlined text-headline-md">headphones</span>
+<span class="font-label-sm text-[10px]">Hardware</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full transition-all text-primary-container bg-primary-container/10 border border-primary-container/30 shadow-[0_0_20px_rgba(0,240,255,0.3)] backdrop-blur-md" data-path="pro-eq" href="#">
+<span class="material-symbols-outlined text-headline-md drop-shadow-[0_0_8px_#00f0ff]" style="font-variation-settings: 'FILL' 1;">equalizer</span>
+<span class="font-label-sm text-[10px] font-bold">Pro EQ</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full text-on-surface-variant hover:text-on-surface transition-all" data-path="community" href="#">
+<span class="material-symbols-outlined text-headline-md">hub</span>
+<span class="font-label-sm text-[10px]">Vault</span>
+</a>
+</div>
+</nav>
+
+
+</body></html>

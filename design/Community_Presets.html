@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-high": "#282a30",
+          "primary-container": "#00f0ff",
+          "on-error-container": "#ffdad6",
+          "primary-fixed": "#7df4ff",
+          "on-error": "#690005",
+          "secondary": "#dfb7ff",
+          "tertiary-container": "#00f982",
+          "surface-tint": "#00dbe9",
+          "inverse-surface": "#e2e2ea",
+          "on-primary": "#00363a",
+          "secondary-fixed": "#f1daff",
+          "on-primary-fixed": "#002022",
+          "surface-container": "#1d2025",
+          "secondary-fixed-dim": "#dfb7ff",
+          "on-background": "#e2e2ea",
+          "on-primary-fixed-variant": "#004f54",
+          "surface-dim": "#111319",
+          "error-container": "#93000a",
+          "surface-container-lowest": "#0c0e13",
+          "primary-fixed-dim": "#00dbe9",
+          "inverse-on-surface": "#2e3036",
+          "on-secondary-container": "#f7e6ff",
+          "outline": "#849495",
+          "primary": "#dbfcff",
+          "outline-variant": "#3b494b",
+          "tertiary-fixed": "#61ff97",
+          "on-tertiary": "#003919",
+          "tertiary": "#daffdd",
+          "tertiary-fixed-dim": "#00e476",
+          "on-secondary-fixed-variant": "#6b00b0",
+          "on-surface": "#e2e2ea",
+          "on-secondary": "#4b007e",
+          "surface-container-highest": "#33353b",
+          "surface-bright": "#37393f",
+          "on-tertiary-fixed": "#00210c",
+          "on-tertiary-fixed-variant": "#005227",
+          "on-secondary-fixed": "#2d004f",
+          "background": "#111319",
+          "inverse-primary": "#006970",
+          "surface-container-low": "#191c21",
+          "on-tertiary-container": "#006d35",
+          "secondary-container": "#9d05ff",
+          "surface-variant": "#33353b",
+          "error": "#ffb4ab",
+          "on-primary-container": "#006970",
+          "on-surface-variant": "#b9cacb",
+          "surface": "#111319"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "space-md": "1rem",
+          "gutter-sm": "1rem",
+          "space-sm": "0.5rem",
+          "margin-sm": "1.25rem",
+          "space-xl": "2.5rem",
+          "space-lg": "1.5rem",
+          "margin": "3rem",
+          "gutter": "1.5rem"
+        },
+        "fontFamily": {
+          "headline-sm": ["Space Grotesk"],
+          "headline-lg-mobile": ["Space Grotesk"],
+          "display-mobile": ["Space Grotesk"],
+          "display": ["Space Grotesk"],
+          "headline-md": ["Space Grotesk"],
+          "body-md": ["Space Grotesk"],
+          "label-md": ["Space Mono"],
+          "label-lg": ["Space Mono"],
+          "label-sm": ["Space Mono"],
+          "headline-lg": ["Space Grotesk"],
+          "body-lg": ["Space Grotesk"],
+          "body-sm": ["Space Grotesk"],
+          "label-data-sm": ["Space Mono"],
+          "label-data-md": ["Space Mono"],
+          "label-data-lg": ["Space Mono"]
+        },
+        "fontSize": {
+          "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "600" }],
+          "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "display-mobile": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+          "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+          "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+          "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+          "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.06em", "fontWeight": "700" }],
+          "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+          "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+          "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+          "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+          "label-data-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+          "label-data-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+          "label-data-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+        }
+      }
+    }
+  }
+</script><style>
+@layer base {
+  html, body {
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+    background-color: #0c0e13;
+    color: #e2e2ea;
+  }
+  body {
+    overscroll-behavior: none;
+    min-height: max(884px, 100dvh);
+  }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+::-webkit-scrollbar { display: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Frosted glass utilities */
+.glass-panel {
+  background: rgba(25, 28, 35, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+.glass-panel-cyan {
+  background: rgba(20, 26, 36, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(0, 240, 255, 0.25);
+}
+.glass-inner {
+  background: rgba(12, 14, 19, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+</style></head><body class="bg-[#0c0e13] font-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary-container selection:text-on-primary-fixed relative overflow-x-hidden">
+<!-- Ambient Neon Background Glow Spheres for Glassmorphic Refraction -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<div class="absolute -top-24 -left-20 w-80 h-80 rounded-full bg-primary-container/15 blur-[100px]"></div>
+<div class="absolute top-1/4 -right-28 w-96 h-96 rounded-full bg-secondary-container/20 blur-[120px]"></div>
+<div class="absolute top-2/3 -left-28 w-96 h-96 rounded-full bg-tertiary-container/10 blur-[110px]"></div>
+<div class="absolute bottom-10 right-0 w-80 h-80 rounded-full bg-primary-container/15 blur-[100px]"></div>
+</div>
+<!-- Header with Frosted Glass -->
+<header class="fixed top-0 inset-x-0 z-50 bg-[#111319]/75 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.6)] pt-safe">
+<div class="h-16 px-4 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<img alt="SonicSwitch Logo" class="h-8 w-auto object-contain shrink-0 drop-shadow-[0_0_8px_rgba(0,240,255,0.4)]" src="https://lh3.googleusercontent.com/aida/ALJJyrDYsmPzF4PH8gsTWTDO4b12JcWqWY1ThWRWVqxZNMjeWINzAGRdixu-LCpQDuprD5tR21f5lOfjYaOT95h2cRqH2KxZ2ztu2jNr40xzwWSnxzJXxWbBD6h6JAK0IDBY9EuWt_-IVLqAEvSoCfLBpM30NvV85bpdxAtP4rs38mG80J7cOUk7WQmOxZ4zfEd8xSgNBOWsAVtgfQ8T20tuPBKPuGw4Z0-qWXra8xp9DRo"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-md text-headline-sm tracking-tight text-on-surface font-bold truncate">SonicSwitch</span>
+<span class="hidden sm:inline-block font-label-data-sm text-[10px] text-primary-container bg-primary-container/15 border border-primary-container/30 px-2 py-0.5 rounded-full">Community</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_#00f0ff]"></span>
+<span class="font-label-data-sm text-[10px] text-primary-fixed-dim uppercase tracking-wider">DSP ACTIVE (0.8ms)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button aria-label="Toggle Master DSP Bypass" class="h-9 px-3 rounded-full glass-pill active:scale-95 transition-all flex items-center gap-1.5 hover:bg-white/10 hover:border-white/20">
+<span class="material-symbols-outlined text-primary-container text-body-lg drop-shadow-[0_0_8px_rgba(0,240,255,0.7)]">power_settings_new</span>
+<span class="font-label-data-sm text-[11px] text-on-surface uppercase tracking-wider font-semibold">BYPASS</span>
+</button>
+<img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-cyan-400/40 shadow-[0_0_10px_rgba(0,240,255,0.2)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuoaoGe7KlP4EyM9XqS1EoJslIvMiwf6G3kJ9IP8ggm79IUHDM7BQXvlnXzi-xdI3Bm4sz4qqIKUAv6pn5qomlibCiRCIPvVKeUNryJ-5Y8XsI2D7k5B9FSj5OjdHKy4_neQWLb63YHxH_CAJIwHKZg7gY7Gwkhmsejg_jlcuO-OXs1gO2ZVV7JPZQMg5KiFxd7kFdF0_68V0CAMCkXS1tPs7bL8LDbgUWZsmQyg"/>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col relative w-full pt-20 pb-24 z-10">
+<div class="flex flex-col w-full pb-6 px-4 gap-4">
+<!-- Interactive Sub-Nav Header / Mode Switcher -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1 p-1 rounded-full glass-inner">
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-data-md text-label-data-md font-bold transition-all shadow-[0_0_14px_rgba(0,240,255,0.35)]" id="view-community-btn">
+          COMMUNITY VAULT
+        </button>
+<button class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label-data-md text-label-data-md transition-all flex items-center gap-1.5" id="view-saved-btn">
+<span>MY PRESETS</span>
+<span class="w-4 h-4 rounded-full bg-secondary-container text-secondary text-[9px] flex items-center justify-center font-bold">4</span>
+</button>
+</div>
+<!-- Quick Stat Pill -->
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-pill">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim animate-pulse shadow-[0_0_6px_#00e476]"></span>
+<span class="font-label-data-sm text-[10px] text-tertiary font-medium">142K TUNES SYNCED</span>
+</div>
+</div>
+<!-- Viral One-Click Share & Import Hero Card (Futuristic Glassmorphism) -->
+<div class="relative overflow-hidden rounded-xl glass-panel-cyan p-4 shadow-2xl">
+<!-- Cyber Neon Glow Highlights inside glass container -->
+<div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-primary-container/20 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-secondary-container/25 blur-2xl pointer-events-none"></div>
+<!-- Top edge light reflection strip -->
+<div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-300/40 to-transparent pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-3">
+<!-- Title & Real-time Active Preset Tag -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-body-lg drop-shadow-[0_0_8px_rgba(0,240,255,0.8)]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-data-md text-[11px] text-primary font-bold uppercase tracking-wider">Active Sound Signature</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary text-label-data-sm font-label-data-sm flex items-center gap-1.5 shadow-[0_0_10px_rgba(0,240,255,0.15)]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span>
+            MASTER STAGE
+          </span>
+</div>
+<div class="flex items-start justify-between gap-3">
+<div>
+<h2 class="font-headline-md text-headline-sm text-on-surface font-bold tracking-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">Vocal Velocity &amp; Sub Detonate</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">DSP Slot #01 • Calibrated for Planar Magnetic &amp; In-Ears</p>
+</div>
+</div>
+<!-- Quick Share Link Box (Tactile Frosted Glass) -->
+<div class="mt-1 flex flex-col gap-2">
+<div class="flex items-center gap-2 glass-inner p-1.5 rounded-full border border-cyan-400/20">
+<span class="material-symbols-outlined text-primary-container/80 text-body-sm pl-2">link</span>
+<input class="bg-transparent font-label-data-sm text-[11px] text-primary flex-1 min-w-0 outline-none select-all" id="share-link-input" readonly="" type="text" value="sonicswitch.io/p/apex-footsteps-v3"/>
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-data-sm text-[11px] font-bold active:scale-95 transition-all flex items-center gap-1 shadow-[0_0_12px_rgba(0,240,255,0.4)] hover:brightness-110" id="copy-link-btn">
+<span class="material-symbols-outlined text-[13px]">content_copy</span>
+<span id="copy-btn-label">Copy URL</span>
+</button>
+</div>
+<!-- Social Blast & QR Modal Trigger Buttons -->
+<div class="grid grid-cols-3 gap-2 pt-1">
+<button class="flex items-center justify-center gap-1.5 py-2 px-1 rounded-full glass-pill hover:bg-white/10 active:scale-95 transition-all border border-white/10 hover:border-secondary/30" onclick="triggerShare('discord')">
+<svg class="w-4 h-4 fill-secondary drop-shadow-[0_0_6px_rgba(223,183,255,0.4)]" viewbox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path></svg>
+<span class="font-label-data-sm text-[11px] text-on-surface">Discord</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-1 rounded-full glass-pill hover:bg-white/10 active:scale-95 transition-all border border-white/10 hover:border-error/30" onclick="triggerShare('reddit')">
+<svg class="w-4 h-4 fill-error drop-shadow-[0_0_6px_rgba(255,180,171,0.4)]" viewbox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.56 12 8 12.56 8 13.25c0 .688.56 1.25 1.25 1.25.688 0 1.25-.562 1.25-1.25 0-.69-.562-1.25-1.25-1.25zm5.5 0c-.688 0-1.25.56-1.25 1.25 0 .688.562 1.25 1.25 1.25.69 0 1.25-.562 1.25-1.25 0-.69-.56-1.25-1.25-1.25zm-5.465 3.99a.327.327 0 0 0-.231.095.327.327 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"></path></svg>
+<span class="font-label-data-sm text-[11px] text-on-surface">Reddit</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-2 px-1 rounded-full glass-pill hover:bg-white/10 active:scale-95 transition-all border border-white/10 hover:border-cyan-400/40" id="open-qr-modal-btn">
+<span class="material-symbols-outlined text-primary-container text-body-md drop-shadow-[0_0_6px_rgba(0,240,255,0.6)]">qr_code_2</span>
+<span class="font-label-data-sm text-[11px] text-on-surface">QR Code</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- QR Code Modal Popup (Cyber Glass Frame Overlay) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/80 backdrop-blur-xl" id="qr-modal">
+<div class="relative w-full max-w-xs rounded-xl glass-panel-cyan p-5 shadow-2xl flex flex-col items-center text-center">
+<!-- Top Close Button -->
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full glass-pill flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-white/10" id="close-qr-modal-btn">
+<span class="material-symbols-outlined text-body-md">close</span>
+</button>
+<span class="font-label-data-sm text-[10px] text-primary-container uppercase tracking-widest mb-1">Instant Pro Beam</span>
+<h3 class="font-headline-md text-headline-sm text-on-surface font-bold">Scan to Load Tuning</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4">Direct DSP injection for iOS, Android, and Steam Deck</p>
+<!-- Cybernetic QR Framing Card -->
+<div class="relative p-4 rounded-lg glass-inner flex items-center justify-center shadow-inner border border-cyan-400/30">
+<span class="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-primary-container"></span>
+<span class="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-primary-container"></span>
+<span class="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-primary-container"></span>
+<span class="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-primary-container"></span>
+<div class="w-48 h-48 bg-surface-container-high/80 rounded p-2 flex flex-col justify-between">
+<svg class="w-full h-full text-primary" fill="currentColor" viewbox="0 0 100 100">
+<rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="4" width="28" x="5" y="5"></rect>
+<rect height="16" rx="1" width="16" x="11" y="11"></rect>
+<rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="4" width="28" x="67" y="5"></rect>
+<rect height="16" rx="1" width="16" x="73" y="11"></rect>
+<rect fill="none" height="28" rx="2" stroke="currentColor" stroke-width="4" width="28" x="5" y="67"></rect>
+<rect height="16" rx="1" width="16" x="11" y="73"></rect>
+<rect height="8" width="8" x="38" y="8"></rect>
+<rect height="4" width="8" x="50" y="8"></rect>
+<rect height="12" width="4" x="38" y="20"></rect>
+<rect height="6" width="12" x="46" y="24"></rect>
+<rect height="6" width="14" x="8" y="38"></rect>
+<rect height="12" width="6" x="26" y="38"></rect>
+<rect fill="#00f0ff" height="24" opacity="0.3" width="28" x="36" y="38"></rect>
+<circle cx="50" cy="50" fill="#00f0ff" r="7"></circle>
+<rect height="10" width="10" x="68" y="38"></rect>
+<rect height="18" width="10" x="82" y="42"></rect>
+<rect height="8" width="8" x="38" y="68"></rect>
+<rect height="6" width="14" x="50" y="72"></rect>
+<rect height="8" width="20" x="38" y="80"></rect>
+<rect height="12" width="12" x="68" y="68"></rect>
+<rect height="18" width="8" x="84" y="74"></rect>
+</svg>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1.5 text-tertiary-fixed-dim font-label-data-sm text-[10px]">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse shadow-[0_0_6px_#00e476]"></span>
+          READY TO BROADCAST (LOW-LATENCY SYNC)
+        </div>
+</div>
+</div>
+<!-- Filter & Genre Navigation Chips -->
+<div class="flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-sm text-on-surface font-semibold tracking-tight">Community Presets</span>
+<span class="font-label-data-sm text-[10px] text-outline font-medium tracking-wider">SORT: POPULARITY</span>
+</div>
+<!-- Scrolling Frosted Glass Filter Bar -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="filter-tab px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-data-md text-label-data-md font-bold shrink-0 shadow-[0_0_12px_rgba(0,240,255,0.35)]" data-category="trending">
+          🔥 Trending
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full glass-pill text-on-surface-variant hover:text-on-surface hover:bg-white/10 font-label-data-md text-label-data-md shrink-0 transition-all border border-white/10" data-category="gaming">
+          🎮 Gaming
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full glass-pill text-on-surface-variant hover:text-on-surface hover:bg-white/10 font-label-data-md text-label-data-md shrink-0 transition-all border border-white/10" data-category="audiophile">
+          🎧 Audiophile
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full glass-pill text-on-surface-variant hover:text-on-surface hover:bg-white/10 font-label-data-md text-label-data-md shrink-0 transition-all border border-white/10" data-category="cinema">
+          🎬 Cinema
+        </button>
+<button class="filter-tab px-3.5 py-1.5 rounded-full glass-pill text-on-surface-variant hover:text-on-surface hover:bg-white/10 font-label-data-md text-label-data-md shrink-0 transition-all border border-white/10" data-category="new">
+          ✨ Newly Added
+        </button>
+</div>
+</div>
+<!-- Preset Cards Feed (Futuristic Tactile Frosted Glass) -->
+<div class="flex flex-col gap-3.5" id="presets-list">
+<!-- Card 1: Apex Pro Footsteps (Gaming / Trending) -->
+<div class="preset-card rounded-xl glass-panel p-4 flex flex-col gap-3 hover:border-cyan-400/30 hover:shadow-[0_8px_30px_rgba(0,240,255,0.12)] transition-all" data-tags="gaming trending">
+<div class="flex items-start justify-between gap-3">
+<!-- Creator Info -->
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-cyan-400/50 shadow-[0_0_8px_rgba(0,240,255,0.25)]" data-alt="Close up cyberpunk esports avatar of streamer Shroud wearing neon cyan gaming headphones with sharp neon rim lighting in high resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUlk9gAxoWbR7nAoGVkM-5J9b3eQbz9AKfYj3kwGE9Ya9YFcMrwGdSuc8AGwxyOmqq-TdTMvH-Ztz-DWRplcpGFLtdeqbZr6uQZDswyDcyNdZOmkBEu5x-gYQfGXl0_3VSLCRe6S93GI_cnsFdEqTorIIqjV92QgliP2DQZyfd84CBSaMfjV7zINY75dgBU8o1xRc_DVX33QQdNwr53CJfcsdr759RkxErNLHlNA"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-bold truncate">Apex Legends Pro Footsteps v3</span>
+<span class="material-symbols-outlined text-primary-container text-[15px] drop-shadow-[0_0_4px_rgba(0,240,255,0.6)]" title="Verified Creator">verified</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-outline">by @ShroudGaming • 2h ago</span>
+</div>
+</div>
+<!-- Rating & Stat -->
+<div class="flex flex-col items-end shrink-0">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[13px] drop-shadow-[0_0_4px_rgba(223,183,255,0.6)]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-data-sm text-[11px] font-bold text-secondary-fixed">5.0</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-on-surface-variant">48.2k imports</span>
+</div>
+</div>
+<!-- Mini Visual EQ Curve Preview (Interactive Tactile Wave) -->
+<div class="relative w-full h-16 glass-inner rounded-lg p-1.5 overflow-hidden flex items-end border border-white/5">
+<div class="absolute inset-0 flex justify-between px-4 opacity-15 pointer-events-none">
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+</div>
+<div class="absolute top-1/2 left-0 right-0 h-px bg-primary-container/20"></div>
+<svg class="w-full h-full text-primary-container drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]" preserveaspectratio="none" viewbox="0 0 300 60">
+<defs>
+<lineargradient id="eqGrad1" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00f0ff" stop-opacity="0.45"></stop>
+<stop offset="100%" stop-color="#00f0ff" stop-opacity="0.02"></stop>
+</lineargradient>
+</defs>
+<path d="M 0,35 Q 40,32 70,30 T 140,28 T 200,10 T 250,15 T 300,24 L 300,60 L 0,60 Z" fill="url(#eqGrad1)"></path>
+<path d="M 0,35 Q 40,32 70,30 T 140,28 T 200,10 T 250,15 T 300,24" fill="none" stroke="#00f0ff" stroke-width="2.2"></path>
+<circle class="animate-pulse drop-shadow-[0_0_6px_#00f0ff]" cx="200" cy="10" fill="#00f0ff" r="3.5"></circle>
+</svg>
+<div class="absolute bottom-1 right-2 flex items-center gap-1 font-label-data-sm text-[10px] text-primary-fixed drop-shadow-[0_0_4px_rgba(0,240,255,0.5)]">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container shadow-[0_0_4px_#00f0ff]"></span>
+<span>+8.2dB @ 4.8kHz (Footstep Pinpoint)</span>
+</div>
+</div>
+<!-- Feature Tags -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">High Clarity</span>
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">Footstep Treble</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary-fixed text-[10px] font-label-data-sm border border-secondary/30">Sony &amp; HyperX</span>
+</div>
+<!-- Card Action Deck -->
+<div class="flex items-center justify-between pt-1 gap-2 border-t border-white/5">
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-all border border-white/10" onclick="shareToPreset('Apex Legends Pro Footsteps v3', 'discord')" title="Share to Discord">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path></svg>
+</button>
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-error transition-all border border-white/10" onclick="shareToPreset('Apex Legends Pro Footsteps v3', 'reddit')" title="Share to Reddit">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.56 12 8 12.56 8 13.25c0 .688.56 1.25 1.25 1.25.688 0 1.25-.562 1.25-1.25 0-.69-.562-1.25-1.25-1.25zm5.5 0c-.688 0-1.25.56-1.25 1.25 0 .688.562 1.25 1.25 1.25.69 0 1.25-.562 1.25-1.25 0-.69-.56-1.25-1.25-1.25zm-5.465 3.99a.327.327 0 0 0-.231.095.327.327 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"></path></svg>
+</button>
+</div>
+<button class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-data-sm text-[11px] font-bold flex items-center gap-1 active:scale-95 transition-all shadow-[0_0_12px_rgba(0,240,255,0.4)] hover:brightness-110" onclick="applyPreset(this, 'Apex Legends Pro Footsteps v3')">
+<span class="material-symbols-outlined text-[15px]">flash_on</span>
+<span>Apply Now</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Warm Lo-Fi Vinyl & Analog Tube (Audiophile) -->
+<div class="preset-card rounded-xl glass-panel p-4 flex flex-col gap-3 hover:border-purple-400/30 hover:shadow-[0_8px_30px_rgba(223,183,255,0.12)] transition-all" data-tags="audiophile trending">
+<div class="flex items-start justify-between gap-3">
+<!-- Creator Info -->
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-secondary/50 shadow-[0_0_8px_rgba(223,183,255,0.25)]" data-alt="Portrait of an audiophile audio engineer with warm retro studio lighting surrounded by vintage vacuum tube amplifiers and vinyl record collections" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBToWpTf-R6qo3luX7eQUxnUdRM91cisVGm_B8UPlIbuF7mfl2SpiYnLc-ENMRBntkboRRrq7CgXsTat4IFugvySO1sX_31ZqmO6gXogGV6EKgKTWiWailZIhQqJyX7Yaqace7yVd726roH8fyl7k0ehUU8Se_NEouYJeuMAI_QXavYBRXF27CmFN4ZtPCBqxZmzMZQNU29GGF8mkKE2oJN-pCk1OsMOQI0IBitxA"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-bold truncate">Warm Lo-Fi Vinyl &amp; Analog Tube</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-outline">by @AnalogLover • 1d ago</span>
+</div>
+</div>
+<!-- Rating & Stat -->
+<div class="flex flex-col items-end shrink-0">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[13px] drop-shadow-[0_0_4px_rgba(223,183,255,0.6)]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-data-sm text-[11px] font-bold text-secondary-fixed">4.9</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-on-surface-variant">32.5k imports</span>
+</div>
+</div>
+<!-- Mini Visual EQ Curve Preview (Warm Tube Bass Scoop) -->
+<div class="relative w-full h-16 glass-inner rounded-lg p-1.5 overflow-hidden flex items-end border border-white/5">
+<div class="absolute inset-0 flex justify-between px-4 opacity-15 pointer-events-none">
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+</div>
+<div class="absolute top-1/2 left-0 right-0 h-px bg-secondary/20"></div>
+<svg class="w-full h-full text-secondary drop-shadow-[0_0_8px_rgba(223,183,255,0.5)]" preserveaspectratio="none" viewbox="0 0 300 60">
+<defs>
+<lineargradient id="eqGrad2" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#dfb7ff" stop-opacity="0.45"></stop>
+<stop offset="100%" stop-color="#dfb7ff" stop-opacity="0.02"></stop>
+</lineargradient>
+</defs>
+<path d="M 0,20 Q 50,15 90,26 T 170,38 T 240,42 T 300,45 L 300,60 L 0,60 Z" fill="url(#eqGrad2)"></path>
+<path d="M 0,20 Q 50,15 90,26 T 170,38 T 240,42 T 300,45" fill="none" stroke="#dfb7ff" stroke-width="2.2"></path>
+<circle class="animate-pulse drop-shadow-[0_0_6px_#dfb7ff]" cx="50" cy="15" fill="#dfb7ff" r="3.5"></circle>
+</svg>
+<div class="absolute bottom-1 right-2 flex items-center gap-1 font-label-data-sm text-[10px] text-secondary drop-shadow-[0_0_4px_rgba(223,183,255,0.5)]">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_4px_#dfb7ff]"></span>
+<span>+5.5dB @ 80Hz (Odd Harmonics Active)</span>
+</div>
+</div>
+<!-- Feature Tags -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">Sub Bass</span>
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">Soft Highs</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary-fixed text-[10px] font-label-data-sm border border-secondary/30">Sennheiser HD650</span>
+</div>
+<!-- Card Action Deck -->
+<div class="flex items-center justify-between pt-1 gap-2 border-t border-white/5">
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-all border border-white/10" onclick="shareToPreset('Warm Lo-Fi Vinyl &amp; Analog Tube', 'discord')">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path></svg>
+</button>
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-error transition-all border border-white/10" onclick="shareToPreset('Warm Lo-Fi Vinyl &amp; Analog Tube', 'reddit')">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.56 12 8 12.56 8 13.25c0 .688.56 1.25 1.25 1.25.688 0 1.25-.562 1.25-1.25 0-.69-.562-1.25-1.25-1.25zm5.5 0c-.688 0-1.25.56-1.25 1.25 0 .688.562 1.25 1.25 1.25.69 0 1.25-.562 1.25-1.25 0-.69-.56-1.25-1.25-1.25zm-5.465 3.99a.327.327 0 0 0-.231.095.327.327 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"></path></svg>
+</button>
+</div>
+<button class="px-4 py-1.5 rounded-full glass-pill hover:bg-white/15 text-on-surface font-label-data-sm text-[11px] font-semibold flex items-center gap-1 active:scale-95 transition-all border border-white/10" onclick="applyPreset(this, 'Warm Lo-Fi Vinyl &amp; Analog Tube')">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Apply Now</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Hans Zimmer Cinematic Sub-Bass (Cinema) -->
+<div class="preset-card rounded-xl glass-panel p-4 flex flex-col gap-3 hover:border-emerald-400/30 hover:shadow-[0_8px_30px_rgba(0,228,118,0.12)] transition-all" data-tags="cinema trending">
+<div class="flex items-start justify-between gap-3">
+<!-- Creator Info -->
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-tertiary-fixed-dim/50 shadow-[0_0_8px_rgba(0,228,118,0.25)]" data-alt="Portrait of a film score mixer sitting at a massive mixing console in a darkened scoring stage with glowing blue level meters" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYTBUSpvWtPfBujHupMD18-qibZ_maf9ZC1jqaid9Uqom_uv3Bl7Kj0auYiL-bjeiXOixZWweK37gdNlfhTSlDxUys8iNxaXuZ2T5QjRerjL0ZyEI6ER5FJzIguhW61QRXCek35QVLIB2SB3rYOOAFX-2VdprTSZzkHnx-GPSr4fEktU38eiquE_1J7kvTFrxwepuuMcKNknsjyeF_29nNKJkV248_QmZzR5HXiQ"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-bold truncate">Hans Zimmer Cinematic Sub-Bass</span>
+<span class="material-symbols-outlined text-primary-container text-[15px] drop-shadow-[0_0_4px_rgba(0,240,255,0.6)]">verified</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-outline">by @AudiophileDave • 3d ago</span>
+</div>
+</div>
+<!-- Rating & Stat -->
+<div class="flex flex-col items-end shrink-0">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[13px] drop-shadow-[0_0_4px_rgba(223,183,255,0.6)]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-data-sm text-[11px] font-bold text-secondary-fixed">4.8</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-on-surface-variant">27.9k imports</span>
+</div>
+</div>
+<!-- Mini Visual EQ Curve Preview (Rumble Infrasonic Shelf) -->
+<div class="relative w-full h-16 glass-inner rounded-lg p-1.5 overflow-hidden flex items-end border border-white/5">
+<div class="absolute inset-0 flex justify-between px-4 opacity-15 pointer-events-none">
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+</div>
+<div class="absolute top-1/2 left-0 right-0 h-px bg-tertiary-fixed-dim/20"></div>
+<svg class="w-full h-full text-tertiary-fixed-dim drop-shadow-[0_0_8px_rgba(0,228,118,0.5)]" preserveaspectratio="none" viewbox="0 0 300 60">
+<defs>
+<lineargradient id="eqGrad3" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00e476" stop-opacity="0.45"></stop>
+<stop offset="100%" stop-color="#00e476" stop-opacity="0.02"></stop>
+</lineargradient>
+</defs>
+<path d="M 0,8 Q 30,12 60,18 T 130,34 T 220,32 T 300,30 L 300,60 L 0,60 Z" fill="url(#eqGrad3)"></path>
+<path d="M 0,8 Q 30,12 60,18 T 130,34 T 220,32 T 300,30" fill="none" stroke="#00e476" stroke-width="2.2"></path>
+<circle class="animate-pulse drop-shadow-[0_0_6px_#00e476]" cx="20" cy="10" fill="#00e476" r="3.5"></circle>
+</svg>
+<div class="absolute bottom-1 right-2 flex items-center gap-1 font-label-data-sm text-[10px] text-tertiary-fixed drop-shadow-[0_0_4px_rgba(0,228,118,0.5)]">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim shadow-[0_0_4px_#00e476]"></span>
+<span>+9.0dB @ 30Hz • Infrasonic Clean</span>
+</div>
+</div>
+<!-- Feature Tags -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">Deep Sub-bass</span>
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">Spatial Expansion</span>
+<span class="px-2.5 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary-fixed text-[10px] font-label-data-sm border border-tertiary/20">Dolby Atmos Ready</span>
+</div>
+<!-- Card Action Deck -->
+<div class="flex items-center justify-between pt-1 gap-2 border-t border-white/5">
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-all border border-white/10" onclick="shareToPreset('Hans Zimmer Cinematic Sub-Bass', 'discord')">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path></svg>
+</button>
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-error transition-all border border-white/10" onclick="shareToPreset('Hans Zimmer Cinematic Sub-Bass', 'reddit')">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.56 12 8 12.56 8 13.25c0 .688.56 1.25 1.25 1.25.688 0 1.25-.562 1.25-1.25 0-.69-.562-1.25-1.25-1.25zm5.5 0c-.688 0-1.25.56-1.25 1.25 0 .688.562 1.25 1.25 1.25.69 0 1.25-.562 1.25-1.25 0-.69-.56-1.25-1.25-1.25zm-5.465 3.99a.327.327 0 0 0-.231.095.327.327 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"></path></svg>
+</button>
+</div>
+<button class="px-4 py-1.5 rounded-full glass-pill hover:bg-white/15 text-on-surface font-label-data-sm text-[11px] font-semibold flex items-center gap-1 active:scale-95 transition-all border border-white/10" onclick="applyPreset(this, 'Hans Zimmer Cinematic Sub-Bass')">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Apply Now</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Tarkov Audio Survival (Gaming / Newly Added) -->
+<div class="preset-card rounded-xl glass-panel p-4 flex flex-col gap-3 hover:border-red-400/30 hover:shadow-[0_8px_30px_rgba(255,180,171,0.12)] transition-all" data-tags="gaming new">
+<div class="flex items-start justify-between gap-3">
+<!-- Creator Info -->
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-10 h-10 rounded-full object-cover shrink-0 ring-1 ring-error/50 shadow-[0_0_8px_rgba(255,180,171,0.25)]" data-alt="Tactical soldier wearing high end ballistic comms headset in a dimly lit rainy concrete bunker with night vision green HUD accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVkOh4Td0tbZhnAOp2gWiZN0_5G6V07LH_4EZdZCORX514qa9mMgmvBCU49aPBMyXSRjNM80AS0pZFgQz7fKRktai956NQLGTUBCbwDEYsMzQzv2gJ70WFL4-UQoIh27B8_nn_QUWeath44LpMoyYHaNahbEjXo1GQ1WonKP7of7g8zrS3xs6P1GhIPDNckCfjHv93vvczcav5W6ZJGtPgWs0tLlSmE46Koar1HQ"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-bold truncate">Tarkov Audio Survival (Wind Cut)</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-outline">by @EscapeAudio • 5h ago</span>
+</div>
+</div>
+<!-- Rating & Stat -->
+<div class="flex flex-col items-end shrink-0">
+<div class="flex items-center gap-0.5 text-secondary">
+<span class="material-symbols-outlined text-[13px] drop-shadow-[0_0_4px_rgba(223,183,255,0.6)]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-data-sm text-[11px] font-bold text-secondary-fixed">4.7</span>
+</div>
+<span class="font-label-data-sm text-[10px] text-on-surface-variant">19.4k imports</span>
+</div>
+</div>
+<!-- Mini Visual EQ Curve Preview (Wind Notch & Mid Boost) -->
+<div class="relative w-full h-16 glass-inner rounded-lg p-1.5 overflow-hidden flex items-end border border-white/5">
+<div class="absolute inset-0 flex justify-between px-4 opacity-15 pointer-events-none">
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+<div class="w-px h-full bg-outline"></div>
+</div>
+<div class="absolute top-1/2 left-0 right-0 h-px bg-error/20"></div>
+<svg class="w-full h-full text-error drop-shadow-[0_0_8px_rgba(255,180,171,0.5)]" preserveaspectratio="none" viewbox="0 0 300 60">
+<defs>
+<lineargradient id="eqGrad4" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffb4ab" stop-opacity="0.45"></stop>
+<stop offset="100%" stop-color="#ffb4ab" stop-opacity="0.02"></stop>
+</lineargradient>
+</defs>
+<path d="M 0,55 Q 30,50 60,48 T 120,45 T 190,12 T 240,32 T 300,42 L 300,60 L 0,60 Z" fill="url(#eqGrad4)"></path>
+<path d="M 0,55 Q 30,50 60,48 T 120,45 T 190,12 T 240,32 T 300,42" fill="none" stroke="#ffb4ab" stroke-width="2.2"></path>
+<circle class="animate-pulse drop-shadow-[0_0_6px_#ffb4ab]" cx="190" cy="12" fill="#ffb4ab" r="3.5"></circle>
+</svg>
+<div class="absolute bottom-1 right-2 flex items-center gap-1 font-label-data-sm text-[10px] text-error drop-shadow-[0_0_4px_rgba(255,180,171,0.5)]">
+<span class="w-1.5 h-1.5 rounded-full bg-error shadow-[0_0_4px_#ffb4ab]"></span>
+<span>-14dB Low Cut • +6dB @ 3kHz (Wood / Glass Creaks)</span>
+</div>
+</div>
+<!-- Feature Tags -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">Aggressive Comp</span>
+<span class="px-2.5 py-0.5 rounded-full glass-pill text-on-surface text-[10px] font-label-data-sm border border-white/10">3kHz Boost</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container/30 text-error text-[10px] font-label-data-sm border border-error/30">Beyer DT990 Pro</span>
+</div>
+<!-- Card Action Deck -->
+<div class="flex items-center justify-between pt-1 gap-2 border-t border-white/5">
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-secondary transition-all border border-white/10" onclick="shareToPreset('Tarkov Audio Survival (Wind Cut)', 'discord')">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path></svg>
+</button>
+<button class="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-on-surface-variant hover:text-error transition-all border border-white/10" onclick="shareToPreset('Tarkov Audio Survival (Wind Cut)', 'reddit')">
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.703zM9.25 12C8.56 12 8 12.56 8 13.25c0 .688.56 1.25 1.25 1.25.688 0 1.25-.562 1.25-1.25 0-.69-.562-1.25-1.25-1.25zm5.5 0c-.688 0-1.25.56-1.25 1.25 0 .688.562 1.25 1.25 1.25.69 0 1.25-.562 1.25-1.25 0-.69-.56-1.25-1.25-1.25zm-5.465 3.99a.327.327 0 0 0-.231.095.327.327 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"></path></svg>
+</button>
+</div>
+<button class="px-4 py-1.5 rounded-full glass-pill hover:bg-white/15 text-on-surface font-label-data-sm text-[11px] font-semibold flex items-center gap-1 active:scale-95 transition-all border border-white/10" onclick="applyPreset(this, 'Tarkov Audio Survival (Wind Cut)')">
+<span class="material-symbols-outlined text-[15px]">download</span>
+<span>Apply Now</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification Pill for Delighted Feedback -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4" id="toast-notify">
+<div class="px-4 py-2 rounded-full glass-panel-cyan text-primary-fixed font-label-data-md text-label-data-md font-bold shadow-2xl flex items-center gap-2 border border-cyan-400/40">
+<span class="material-symbols-outlined text-body-md text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span id="toast-text">Tuning Profile Applied!</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Sleek Frosted Glass Bottom Navigation Bar -->
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-[#0c0e13]/80 backdrop-blur-2xl border-t border-white/10 shadow-[0_-8px_32px_rgba(0,0,0,0.8)]" data-active-classes="text-primary-container bg-surface-container/60 shadow-[0_0_16px_rgba(0,240,255,0.2)]">
+<div class="flex justify-around items-center h-20 px-gutter">
+<a class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full text-on-surface-variant transition-all hover:text-on-surface hover:bg-white/5" data-path="quick-tuner" href="#">
+<span class="material-symbols-outlined text-headline-md">tune</span>
+<span class="font-label-data-sm text-[10px]">Tuner</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full text-on-surface-variant transition-all hover:text-on-surface hover:bg-white/5" data-path="hardware" href="#">
+<span class="material-symbols-outlined text-headline-md">headphones</span>
+<span class="font-label-data-sm text-[10px]">Hardware</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full text-on-surface-variant transition-all hover:text-on-surface hover:bg-white/5" data-path="pro-eq" href="#">
+<span class="material-symbols-outlined text-headline-md">equalizer</span>
+<span class="font-label-data-sm text-[10px]">Pro EQ</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center gap-1 h-14 w-16 rounded-full transition-all text-primary-container bg-primary-container/10 border border-primary-container/30 shadow-[0_0_18px_rgba(0,240,255,0.25)]" data-path="community" href="#">
+<span class="material-symbols-outlined text-headline-md drop-shadow-[0_0_6px_rgba(0,240,255,0.6)]">hub</span>
+<span class="font-label-data-sm text-[10px] font-bold">Vault</span>
+</a>
+</div>
+</nav>
+<!-- Client-side Delight & Micro-interactions -->
+<script>
+  // 1-Click Copy Link
+  const copyBtn = document.getElementById('copy-link-btn');
+  const copyLabel = document.getElementById('copy-btn-label');
+  const shareInput = document.getElementById('share-link-input');
+
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard?.writeText(shareInput.value).catch(() => {});
+    copyLabel.textContent = 'COPIED!';
+    copyBtn.classList.add('bg-tertiary-container', 'text-on-tertiary');
+    showToast('SonicSwitch Deep-Link copied to clipboard!');
+    setTimeout(() => {
+      copyLabel.textContent = 'Copy URL';
+      copyBtn.classList.remove('bg-tertiary-container', 'text-on-tertiary');
+    }, 2000);
+  });
+
+  // QR Modal Toggle
+  const qrModal = document.getElementById('qr-modal');
+  const openQrBtn = document.getElementById('open-qr-modal-btn');
+  const closeQrBtn = document.getElementById('close-qr-modal-btn');
+
+  openQrBtn.addEventListener('click', () => qrModal.classList.remove('hidden'));
+  closeQrBtn.addEventListener('click', () => qrModal.classList.add('hidden'));
+  qrModal.addEventListener('click', (e) => {
+    if (e.target === qrModal) qrModal.classList.add('hidden');
+  });
+
+  // Category Filtering
+  const filterTabs = document.querySelectorAll('.filter-tab');
+  const presetCards = document.querySelectorAll('.preset-card');
+
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      filterTabs.forEach(t => {
+        t.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold', 'shadow-[0_0_12px_rgba(0,240,255,0.35)]');
+        t.classList.add('glass-pill', 'text-on-surface-variant', 'border', 'border-white/10');
+      });
+      tab.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold', 'shadow-[0_0_12px_rgba(0,240,255,0.35)]');
+      tab.classList.remove('glass-pill', 'text-on-surface-variant', 'border-white/10');
+
+      const cat = tab.getAttribute('data-category');
+      presetCards.forEach(card => {
+        const tags = card.getAttribute('data-tags');
+        if (cat === 'trending' || tags.includes(cat)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Apply Preset Micro-interaction
+  function applyPreset(btn, title) {
+    const originalContent = btn.innerHTML;
+    btn.innerHTML = '<span class="material-symbols-outlined text-[15px] animate-spin">refresh</span><span>Syncing...</span>';
+    btn.classList.add('opacity-75');
+
+    setTimeout(() => {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: \'FILL\' 1;">check</span><span>Active</span>';
+      btn.classList.remove('opacity-75', 'glass-pill', 'text-on-surface');
+      btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container', 'shadow-[0_0_14px_rgba(0,249,130,0.4)]');
+      showToast(`'${title}' loaded into DSP hardware!`);
+    }, 450);
+  }
+
+  // Social Share Simulator
+  function triggerShare(platform) {
+    const url = 'https://sonicswitch.io/p/apex-footsteps-v3';
+    if (platform === 'discord') {
+      navigator.clipboard?.writeText(`**[SonicSwitch DSP Tuning]** Apex Legends Footsteps v3 (by @ShroudGaming)\nImport curve: ${url}`);
+      showToast('Discord-ready markdown copied to clipboard!');
+    } else {
+      navigator.clipboard?.writeText(`Apex Legends Footsteps v3 EQ Curve - ${url}`);
+      showToast('Reddit post URL copied to clipboard!');
+    }
+  }
+
+  function shareToPreset(presetName, platform) {
+    const slug = presetName.toLowerCase().replace(/[^a-z0-9]/g, '-');
+    const url = `https://sonicswitch.io/p/${slug}`;
+    navigator.clipboard?.writeText(`**${presetName}** Tuning: ${url}`);
+    showToast(`Copied ${platform.toUpperCase()} preset share beam!`);
+  }
+
+  // Toast Functionality
+  function showToast(message) {
+    const toast = document.getElementById('toast-notify');
+    const text = document.getElementById('toast-text');
+    text.textContent = message;
+    toast.classList.remove('opacity-0', 'translate-y-4');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-4');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2400);
+  }
+
+  // View Switcher (Community Vault vs My Presets)
+  const commBtn = document.getElementById('view-community-btn');
+  const savedBtn = document.getElementById('view-saved-btn');
+
+  savedBtn.addEventListener('click', () => {
+    savedBtn.classList.add('bg-secondary-container', 'text-secondary-fixed', 'font-semibold', 'shadow-[0_0_14px_rgba(157,5,255,0.4)]');
+    savedBtn.classList.remove('text-on-surface-variant');
+    commBtn.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold', 'shadow-[0_0_14px_rgba(0,240,255,0.35)]');
+    commBtn.classList.add('text-on-surface-variant');
+    showToast('Loaded 4 locally saved hardware profiles');
+  });
+
+  commBtn.addEventListener('click', () => {
+    commBtn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold', 'shadow-[0_0_14px_rgba(0,240,255,0.35)]');
+    commBtn.classList.remove('text-on-surface-variant');
+    savedBtn.classList.remove('bg-secondary-container', 'text-secondary-fixed', 'font-semibold', 'shadow-[0_0_14px_rgba(157,5,255,0.4)]');
+    savedBtn.classList.add('text-on-surface-variant');
+    presetCards.forEach(c => c.style.display = 'flex');
+  });
+</script>
+</body></html>
