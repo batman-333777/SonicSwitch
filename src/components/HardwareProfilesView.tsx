@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { COMPENSATION_CURVES, HARDWARE_PROFILES } from '../data/audioData';
-import { CompensationCurveId, DemoTrackId, HardwareProfile } from '../types/audio';
+import { CompensationCurveId, DemoTrackId, DeviceMapping, HardwareProfile } from '../types/audio';
 import { ResilientImage } from './ResilientImage';
 
 interface HardwareProfilesViewProps {
   activeDevice: HardwareProfile;
+  deviceMappings: Record<string, DeviceMapping>;
   auditionMode: 'factory' | 'calibrated';
   activeDemoTrack: DemoTrackId;
   isPlayingAudio: boolean;
@@ -28,6 +29,7 @@ const BRAND_CHIPS: { id: string; label: string }[] = [
   { id: 'bose', label: 'Bose' },
   { id: 'audiotechnica', label: 'Audio-Technica' },
   { id: 'iems', label: 'IEMs' },
+  { id: 'speakers', label: 'Speakers' },
 ];
 
 const DEMO_TRACKS: { id: DemoTrackId; label: string; icon: string }[] = [
@@ -38,6 +40,7 @@ const DEMO_TRACKS: { id: DemoTrackId; label: string; icon: string }[] = [
 
 export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
   activeDevice,
+  deviceMappings,
   auditionMode,
   activeDemoTrack,
   isPlayingAudio,
@@ -67,7 +70,8 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
         !q ||
         item.name.toLowerCase().includes(q) ||
         item.subtitle.toLowerCase().includes(q) ||
-        item.brand.toLowerCase().includes(q);
+        item.brand.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q);
       return matchesBrand && matchesQuery;
     });
   }, [searchQuery, brandFilter]);
@@ -76,11 +80,10 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
     setSyncingDb(true);
     setTimeout(() => {
       setSyncingDb(false);
-      onNotify('AutoEq database synced: 4,128 acoustic targets verified');
+      onNotify('AutoEq catalog synced: 4,128 headphone & speaker targets verified');
     }, 650);
   };
 
-  // Compute SVG paths for AutoEq Target Deviation (Δ dB)
   const { rawPath, compPath, compFillPath, node1, node2 } = useMemo(() => {
     const xs = [0, 50, 100, 160, 215, 265, 320];
     const intensityScale = correctionIntensity / 100;
@@ -131,7 +134,7 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
               <ResilientImage
                 src={activeDevice.imageUrl}
                 alt={activeDevice.name}
-                fallbackIcon="headphones"
+                fallbackIcon={activeDevice.category === 'speaker' ? 'speaker' : 'headphones'}
                 fallbackClassName="text-[#00f0ff] text-[24px]"
                 className="w-12 h-12 rounded-lg object-cover"
               />
@@ -151,6 +154,9 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
               </div>
               <span className="font-sans text-[13px] text-[#b9cacb] truncate">
                 {activeDevice.connection}
+              </span>
+              <span className="font-mono text-[10px] text-[#849495] truncate">
+                Endpoint ID: {activeDevice.deviceFingerprint}
               </span>
             </div>
           </div>
@@ -272,7 +278,7 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
         </div>
       </section>
 
-      {/* Desktop 2-column split for Hear the Difference & Compensation Engine */}
+      {/* Desktop 2-column split */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Sound Difference A/B Preview */}
         <section className="flex flex-col justify-between gap-3 rounded-2xl glass-panel p-4 shadow-xl">
@@ -311,7 +317,6 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
             </p>
           </div>
 
-          {/* Master A/B Toggle Button */}
           <div className="grid grid-cols-2 p-1 bg-[#0c0e13]/80 border border-white/5 rounded-full relative backdrop-blur-md">
             <button
               type="button"
@@ -352,7 +357,6 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
             </button>
           </div>
 
-          {/* Audio Track Preset Chips */}
           <div className="flex items-center gap-2 overflow-x-auto pt-1 pb-1 no-scrollbar">
             {DEMO_TRACKS.map((track) => {
               const isSelected = activeDemoTrack === track.id;
@@ -375,7 +379,7 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
           </div>
         </section>
 
-        {/* Harman & AutoEq Compensation Engine */}
+        {/* Compensation Engine */}
         <section className="flex flex-col gap-3 rounded-2xl glass-panel p-4 shadow-xl">
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
@@ -430,7 +434,6 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
             </div>
           </div>
 
-          {/* Intensity Slider */}
           <div className="flex flex-col gap-1.5 glass-sub rounded-xl p-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
@@ -492,7 +495,6 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
           </button>
         </div>
 
-        {/* Search Input */}
         <div className="relative w-full">
           <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#849495] text-[18px] pointer-events-none">
             search
@@ -501,8 +503,8 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search headphone model, brand, or IEM..."
-            aria-label="Search headphone model, brand, or IEM"
+            placeholder="Search headphone, speaker, brand, or IEM..."
+            aria-label="Search headphone, speaker, brand, or IEM"
             className="w-full h-11 pl-11 pr-10 rounded-full bg-white/5 border border-white/10 text-[#e2e2ea] placeholder:text-[#849495] text-[14px] backdrop-blur-md focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-[#00f0ff] shadow-inner transition-all"
           />
           {searchQuery && (
@@ -517,7 +519,6 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
           )}
         </div>
 
-        {/* Filter Brand Chips */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
           {BRAND_CHIPS.map((chip) => {
             const isSelected = brandFilter === chip.id;
@@ -538,13 +539,12 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
           })}
         </div>
 
-        {/* Profile Results List */}
         {filteredDevices.length === 0 ? (
           <div className="glass-panel rounded-xl p-6 text-center flex flex-col items-center gap-2">
             <span className="material-symbols-outlined text-[28px] text-[#849495]">
               headphones_off
             </span>
-            <p className="text-sm text-[#b9cacb]">No headphone targets match your filter.</p>
+            <p className="text-sm text-[#b9cacb]">No audio endpoints match your filter.</p>
             <button
               type="button"
               onClick={() => {
@@ -560,6 +560,7 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             {filteredDevices.map((device) => {
               const isActive = activeDevice.id === device.id;
+              const hasSavedMapping = Boolean(deviceMappings[device.deviceFingerprint]);
               return (
                 <div
                   key={device.id}
@@ -576,7 +577,7 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
                         <ResilientImage
                           src={device.imageUrl}
                           alt={device.name}
-                          fallbackIcon="headphones"
+                          fallbackIcon={device.category === 'speaker' ? 'speaker' : 'headphones'}
                           fallbackClassName={isActive ? 'text-[#00f0ff]' : 'text-[#849495]'}
                           className="w-8 h-8 object-cover rounded"
                         />
@@ -586,19 +587,24 @@ export const HardwareProfilesView: React.FC<HardwareProfilesViewProps> = ({
                             isActive ? 'text-[#00f0ff]' : 'text-[#849495]'
                           }`}
                         >
-                          headphones
+                          {device.category === 'speaker' ? 'speaker' : 'headphones'}
                         </span>
                       )}
                     </div>
 
                     <div className="flex flex-col min-w-0">
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="font-sans text-[14px] font-semibold text-[#e2e2ea] truncate">
                           {device.name}
                         </span>
                         {isActive && (
                           <span className="font-mono text-[9px] text-[#00f0ff] bg-[#00f0ff]/20 border border-[#00f0ff]/30 px-1.5 py-0.5 rounded-full uppercase">
                             Active
+                          </span>
+                        )}
+                        {hasSavedMapping && !isActive && (
+                          <span className="font-mono text-[9px] text-[#dfb7ff] bg-[#9d05ff]/25 border border-[#dfb7ff]/30 px-1.5 py-0.5 rounded-full uppercase">
+                            Remembered
                           </span>
                         )}
                       </div>

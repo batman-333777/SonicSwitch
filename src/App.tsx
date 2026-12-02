@@ -9,44 +9,47 @@ import { BottomNav } from './components/BottomNav';
 import { CommunityVaultView } from './components/CommunityVaultView';
 import { HardwareProfilesView } from './components/HardwareProfilesView';
 import { Header } from './components/Header';
+import { PrivacyTrustModal } from './components/PrivacyTrustModal';
 import { ProStudioEqView } from './components/ProStudioEqView';
 import { QuickTunerView } from './components/QuickTunerView';
 import { SavePresetModal } from './components/SavePresetModal';
 import {
+  COMMUNITY_PRESETS,
   COMPENSATION_CURVES,
   FREQ_BANDS,
   HARDWARE_PROFILES,
   INITIAL_BAND_GAINS,
-  INITIAL_SAVED_PRESETS,
   PRO_EQ_QUICK_PROFILES,
   Q_MODE_CONFIG,
+  TUNER_PRESET_PODS,
 } from './data/audioData';
 import {
+  generateShareSlug,
+  generateUuidV4,
+  loadDeviceMappings,
+  loadPresetsTable,
+  loadPrivacySettings,
+  saveDeviceMappings,
+  savePresetsTable,
+  savePrivacySettings,
+} from './storage/localRepository';
+import {
+  ActivityMode,
   CommunityPreset,
   CompensationCurveId,
   DemoTrackId,
+  DeviceMapping,
   EqMode,
   HardwareProfile,
+  PrivacySettings,
   QMode,
   SavedPreset,
   TabId,
   TunerPresetPod,
 } from './types/audio';
 
-const SAVED_STORAGE_KEY = 'sonicswitch_saved_presets_v1';
-
-function loadInitialSavedPresets(): SavedPreset[] {
-  try {
-    const raw = localStorage.getItem(SAVED_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-    }
-  } catch {
-    // ignore storage errors
-  }
-  return INITIAL_SAVED_PRESETS;
-}
+const clampBass = (v: number): number => Math.max(-9, Math.min(9, Number(v.toFixed(1))));
+const clampClarity = (v: number): number => Math.max(-8, Math.min(8, Number(v.toFixed(1))));
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('quick-tuner');
@@ -66,9 +69,10 @@ export default function App() {
   const [autoGainMakeup, setAutoGainMakeup] = useState(true);
   const [masterGainDb, setMasterGainDb] = useState(-2.5);
 
-  // Macro Dials & Pod state
+  // Activity Mode & Macro Dials
+  const [activityMode, setActivityMode] = useState<ActivityMode>('fps');
   const [activePodId, setActivePodId] = useState<string | null>('tactical-fps');
-  const [subBassDb, setSubBassDb] = useState(3.5);
+  const [subBassDb, setSubBassDb] = useState(-2.0);
   const [clarityDb, setClarityDb] = useState(5.0);
   const [spatialWidthPct, setSpatialWidthPct] = useState(75);
 
@@ -77,20 +81,25 @@ export default function App() {
     'master-studio-reference',
   );
 
-  // Hardware & AutoEq state
+  // Hardware & AutoEq state (default compensation_strength = 80 per 06_DATA_SCHEMA.md)
   const [activeDevice, setActiveDevice] = useState<HardwareProfile>(HARDWARE_PROFILES[0]);
   const [activeCurveId, setActiveCurveId] = useState<CompensationCurveId>('harman-2018');
-  const [correctionIntensity, setCorrectionIntensity] = useState<number>(85);
+  const [correctionIntensity, setCorrectionIntensity] = useState<number>(80);
 
-  // Community & Saved Presets state
+  // Local-first repositories (presets, device_mappings, privacy)
   const [vaultMode, setVaultMode] = useState<'community' | 'saved'>('community');
   const [activePresetTitle, setActivePresetTitle] = useState('Vocal Velocity & Sub Detonate');
-  const [activePresetSlug, setActivePresetSlug] = useState('apex-footsteps-v3');
+  const [activePresetSlug, setActivePresetSlug] = useState('x9K2mP4r');
   const [activeCommunityPresetId, setActiveCommunityPresetId] = useState<string | null>(null);
-  const [savedPresets, setSavedPresets] = useState<SavedPreset[]>(loadInitialSavedPresets);
+  const [activeSavedPresetId, setActiveSavedPresetId] = useState<string | null>(null);
+  const [savedPresets, setSavedPresets] = useState<SavedPreset[]>(loadPresetsTable);
+  const [deviceMappings, setDeviceMappings] =
+    useState<Record<string, DeviceMapping>>(loadDeviceMappings);
+  const [privacySettings, setPrivacySettings] = useState<PrivacySettings>(loadPrivacySettings);
   const [saveModalOpen, setSaveModalOpen] = useState(false);
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
 
-  // Live Analyzer / Telemetry state
+  // Live Analyzer state
   const [spectrumBars, setSpectrumBars] = useState<number[]>([
     50, 64, 73, 69, 70, 84, 70, 63, 82, 59, 63, 69, 64, 51,
   ]);
@@ -111,14 +120,101 @@ export default function App() {
     }, 2500);
   }, []);
 
-  // Persist saved presets
+  // Persist local repositories
   useEffect(() => {
-    try {
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedPresets));
-    } catch {
-      // ignore storage errors
-    }
+    savePresetsTable(savedPresets);
   }, [savedPresets]);
+
+  useEffect(() => {
+    saveDeviceMappings(deviceMappings);
+  }, [deviceMappings]);
+
+  useEffect(() => {
+    savePrivacySettings(privacySettings);
+  }, [privacySettings]);
+
+  // Persist Per-Device Smart Memory for the active hardware fingerprint
+  useEffect(() => {
+    setDeviceMappings((prev) => ({
+      ...prev,
+      [activeDevice.deviceFingerprint]: {
+        device_fingerprint: activeDevice.deviceFingerprint,
+        device_display_name: activeDevice.name,
+        headphone_profile_id: activeDevice.id,
+        compensation_strength: correctionIntensity,
+        curve_id: activeCurveId,
+        active_preset_id: activeSavedPresetId ?? activeCommunityPresetId ?? activePodId,
+        activity_mode: activityMode,
+        macro_knobs: {
+          bass: subBassDb,
+          clarity: clarityDb,
+          spatial: spatialWidthPct,
+        },
+        bands_10: [...bands],
+        hpf_enabled: hpfEnabled,
+        updated_at: new Date().toISOString(),
+      },
+    }));
+  }, [
+    activeDevice,
+    correctionIntensity,
+    activeCurveId,
+    activeSavedPresetId,
+    activeCommunityPresetId,
+    activePodId,
+    activityMode,
+    subBassDb,
+    clarityDb,
+    spatialWidthPct,
+    bands,
+    hpfEnabled,
+  ]);
+
+  // Handle ?p=<share_slug> URL deep-link preset loading on mount
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const rawSlug = new URLSearchParams(window.location.search).get('p')?.trim();
+    if (!rawSlug || !/^[A-Za-z0-9_-]{2,40}$/.test(rawSlug)) return;
+
+    const communityMatch = COMMUNITY_PRESETS.find((c) => c.slug === rawSlug);
+    if (communityMatch) {
+      setBands([...communityMatch.bands]);
+      setSubBassDb(clampBass(communityMatch.bands[1] ?? 0));
+      setClarityDb(clampClarity(communityMatch.bands[7] ?? 0));
+      setActivityMode(communityMatch.activityMode);
+      setActiveCommunityPresetId(communityMatch.id);
+      setActiveSavedPresetId(null);
+      setActivePresetTitle(communityMatch.title);
+      setActivePresetSlug(communityMatch.slug);
+      setActivePodId(null);
+      setActiveQuickProfileId(null);
+      setMasterBypass(false);
+      setAuditionMode('calibrated');
+      showToast(`Imported shared curve '${communityMatch.title}'`);
+      return;
+    }
+
+    const savedMatch = savedPresets.find((s) => !s.is_deleted && s.share_slug === rawSlug);
+    if (savedMatch) {
+      setBands([...savedMatch.bands_10]);
+      setQMode(savedMatch.q_mode);
+      setHpfEnabled(savedMatch.hpf_enabled);
+      setActivityMode(savedMatch.activity_mode);
+      setSubBassDb(clampBass(savedMatch.macro_knobs.bass));
+      setClarityDb(clampClarity(savedMatch.macro_knobs.clarity));
+      setSpatialWidthPct(savedMatch.macro_knobs.spatial);
+      setActiveSavedPresetId(savedMatch.id);
+      setActiveCommunityPresetId(null);
+      setActivePresetTitle(savedMatch.name);
+      setActivePresetSlug(savedMatch.share_slug);
+      setActivePodId(null);
+      setMasterBypass(savedMatch.activity_mode === 'flat');
+      setAuditionMode('calibrated');
+      showToast(`Loaded shared preset '${savedMatch.name}'`);
+    }
+    // Run only once on initial mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Sync DSP parameters to Web Audio Engine
   const effectiveQ = eqMode === 'graphic' ? 1.0 : Q_MODE_CONFIG[qMode].value;
@@ -144,7 +240,7 @@ export default function App() {
     effectiveBypass,
   ]);
 
-  // Real-time RTA spectrum loop (live FFT when playing, gentle EQ-shaped motion when idle)
+  // Real-time RTA spectrum loop
   useEffect(() => {
     let phase = 0;
     const interval = window.setInterval(() => {
@@ -158,7 +254,6 @@ export default function App() {
           return;
         }
       }
-      // Subtle ambient spectral visualization shaped by the active EQ curve
       const nextBars = Array.from({ length: 14 }, (_, i) => {
         const bandIdx = Math.min(9, Math.floor((i / 14) * 10));
         const eqInfluence = effectiveBypass ? 0 : (bands[bandIdx] ?? 0) * 1.8;
@@ -225,39 +320,59 @@ export default function App() {
   // Quick Tuner handlers
   const handleSelectPod = (pod: TunerPresetPod) => {
     setActivePodId(pod.id);
-    setSubBassDb(pod.subBassDb);
-    setClarityDb(pod.clarityDb);
+    setActivityMode(pod.activityMode);
+    setSubBassDb(clampBass(pod.subBassDb));
+    setClarityDb(clampClarity(pod.clarityDb));
     setSpatialWidthPct(pod.spatialWidthPct);
     setBands([...pod.bands]);
     setHpfEnabled(pod.hpfEnabled);
+    setMasterBypass(Boolean(pod.isBypass));
     setActivePresetTitle(pod.name);
     setActivePresetSlug(pod.id);
     setActiveQuickProfileId(null);
     setActiveCommunityPresetId(null);
+    setActiveSavedPresetId(null);
     setAuditionMode('calibrated');
-    showToast(`Applied '${pod.name}' tuning pod`);
+    showToast(
+      pod.isBypass
+        ? 'Flat / Bypass active — zero DSP coloration'
+        : `Applied '${pod.name}' tuning mode`,
+    );
   };
 
   const handleChangeSubBass = (db: number) => {
-    setSubBassDb(db);
+    const clamped = clampBass(db);
+    setSubBassDb(clamped);
     setActivePodId(null);
+    setActivityMode('custom');
+    setMasterBypass(false);
     setBands((prev) => {
       const next = [...prev];
-      next[0] = db;
-      next[1] = Number((db * 0.85).toFixed(1));
+      next[0] = clamped;
+      next[1] = Number((clamped * 0.85).toFixed(1));
       return next;
     });
   };
 
   const handleChangeClarity = (db: number) => {
-    setClarityDb(db);
+    const clamped = clampClarity(db);
+    setClarityDb(clamped);
     setActivePodId(null);
+    setActivityMode('custom');
+    setMasterBypass(false);
     setBands((prev) => {
       const next = [...prev];
-      next[6] = Number((db * 0.75).toFixed(1));
-      next[7] = db;
+      next[6] = Number((clamped * 0.75).toFixed(1));
+      next[7] = clamped;
       return next;
     });
+  };
+
+  const handleChangeSpatialWidth = (pct: number) => {
+    setSpatialWidthPct(pct);
+    setActivePodId(null);
+    setActivityMode('custom');
+    setMasterBypass(false);
   };
 
   // Hardware & AutoEq blending helper
@@ -270,10 +385,11 @@ export default function App() {
         return Math.max(-12, Math.min(12, Number(combined.toFixed(1))));
       });
       setBands(computed);
-      setSubBassDb(computed[1]);
-      setClarityDb(computed[7]);
+      setSubBassDb(clampBass(computed[1] ?? 0));
+      setClarityDb(clampClarity(computed[7] ?? 0));
       setActivePodId(null);
       setActiveQuickProfileId(null);
+      setMasterBypass(false);
       setAuditionMode('calibrated');
     },
     [],
@@ -281,6 +397,24 @@ export default function App() {
 
   const handleSelectDevice = (device: HardwareProfile) => {
     setActiveDevice(device);
+    const remembered = deviceMappings[device.deviceFingerprint];
+    if (remembered) {
+      setActiveCurveId(remembered.curve_id);
+      setCorrectionIntensity(remembered.compensation_strength);
+      setActivityMode(remembered.activity_mode);
+      setSubBassDb(clampBass(remembered.macro_knobs.bass));
+      setClarityDb(clampClarity(remembered.macro_knobs.clarity));
+      setSpatialWidthPct(remembered.macro_knobs.spatial);
+      setBands([...remembered.bands_10]);
+      setHpfEnabled(remembered.hpf_enabled);
+      setMasterBypass(remembered.activity_mode === 'flat');
+      const matchingPod = TUNER_PRESET_PODS.find((p) => p.id === remembered.active_preset_id);
+      setActivePodId(matchingPod ? matchingPod.id : null);
+      setAuditionMode('calibrated');
+      showToast(`Smart Memory restored for ${device.name}`);
+      return;
+    }
+
     applyHardwareAutoEq(device, activeCurveId, correctionIntensity);
     showToast(`Paired & calibrated for ${device.name}`);
   };
@@ -301,13 +435,15 @@ export default function App() {
   const handleChangeBand = (index: number, gainDb: number) => {
     setActiveQuickProfileId(null);
     setActivePodId(null);
+    setActivityMode('custom');
+    setMasterBypass(false);
     setBands((prev) => {
       const next = [...prev];
       next[index] = gainDb;
       return next;
     });
-    if (index === 0 || index === 1) setSubBassDb(gainDb);
-    if (index === 6 || index === 7) setClarityDb(gainDb);
+    if (index === 0 || index === 1) setSubBassDb(clampBass(gainDb));
+    if (index === 6 || index === 7) setClarityDb(clampClarity(gainDb));
   };
 
   const handleSelectQuickProfile = (profileId: string) => {
@@ -317,10 +453,15 @@ export default function App() {
     setBands([...prof.bands]);
     setQMode(prof.qMode);
     setHpfEnabled(prof.hpfEnabled);
-    setSubBassDb(prof.bands[1]);
-    setClarityDb(prof.bands[7]);
+    setSubBassDb(clampBass(prof.bands[1] ?? 0));
+    setClarityDb(clampClarity(prof.bands[7] ?? 0));
+    setActivityMode('custom');
     setActivePresetTitle(prof.name);
     setActivePresetSlug(prof.id);
+    setActivePodId(null);
+    setActiveCommunityPresetId(null);
+    setActiveSavedPresetId(null);
+    setMasterBypass(false);
     setAuditionMode('calibrated');
     showToast(`Loaded '${prof.name}' curve`);
   };
@@ -336,20 +477,27 @@ export default function App() {
     setBands(Array(10).fill(0));
     setSubBassDb(0);
     setClarityDb(0);
+    setActivityMode('flat');
     setActiveQuickProfileId(null);
-    setActivePodId(null);
+    setActivePodId('flat-bypass');
     setActiveCommunityPresetId(null);
+    setActiveSavedPresetId(null);
     showToast('All 10 EQ bands reset to Flat 0.0 dB');
   };
 
+  const computePreampDb = useCallback((): number => {
+    if (!autoGainMakeup) return 0;
+    const avgBoost = bands.reduce((a, b) => a + b, 0) / bands.length;
+    return Number(Math.max(-6, Math.min(0, -avgBoost * 0.45)).toFixed(1));
+  }, [autoGainMakeup, bands]);
+
   const handleExportApo = () => {
     const qVal = effectiveQ.toFixed(2);
-    const avgBoost = bands.reduce((a, b) => a + b, 0) / bands.length;
-    const preamp = autoGainMakeup ? Math.max(-6, Math.min(0, -avgBoost * 0.45)) : 0;
+    const preamp = computePreampDb();
 
     const lines = [
       `# SonicSwitch EqualizerAPO Configuration`,
-      `# Device: ${activeDevice.name}`,
+      `# Device: ${activeDevice.name} (${activeDevice.deviceFingerprint})`,
       `# Preset: ${activePresetTitle}`,
       `Preamp: ${preamp.toFixed(1)} dB`,
       hpfEnabled ? `Filter: ON HP Fc 80 Hz Q 0.71` : `# HPF Disabled`,
@@ -373,59 +521,80 @@ export default function App() {
   };
 
   const handleSavePreset = (title: string) => {
+    const shareSlug = generateShareSlug();
     const newPreset: SavedPreset = {
-      id: `saved-${Date.now()}`,
-      title,
-      device: activeDevice.name,
-      createdAt: 'Just now',
-      bands: [...bands],
-      qMode,
-      hpfEnabled,
-      subBassDb,
-      clarityDb,
-      spatialWidthPct,
+      id: generateUuidV4(),
+      user_id: null,
+      share_slug: shareSlug,
+      name: title,
+      activity_mode: activityMode,
+      macro_knobs: {
+        bass: subBassDb,
+        clarity: clarityDb,
+        spatial: spatialWidthPct,
+      },
+      bands_10: [...bands],
+      preamp_db: computePreampDb(),
+      q_mode: qMode,
+      hpf_enabled: hpfEnabled,
+      device_display_name: activeDevice.name,
+      updated_at: new Date().toISOString(),
+      is_deleted: false,
     };
     setSavedPresets((prev) => [newPreset, ...prev]);
+    setActiveSavedPresetId(newPreset.id);
     setActivePresetTitle(title);
-    setActivePresetSlug(title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+    setActivePresetSlug(shareSlug);
     setSaveModalOpen(false);
-    showToast(`Saved '${title}' to My Presets`);
+    showToast(`Saved '${title}' (Share ID: ${shareSlug})`);
   };
 
   // Community Vault handlers
   const handleApplyCommunityPreset = (preset: CommunityPreset) => {
     setBands([...preset.bands]);
-    setSubBassDb(preset.bands[1]);
-    setClarityDb(preset.bands[7]);
+    setSubBassDb(clampBass(preset.bands[1] ?? 0));
+    setClarityDb(clampClarity(preset.bands[7] ?? 0));
+    setActivityMode(preset.activityMode);
     setActiveCommunityPresetId(preset.id);
+    setActiveSavedPresetId(null);
     setActivePresetTitle(preset.title);
     setActivePresetSlug(preset.slug);
     setActivePodId(null);
     setActiveQuickProfileId(null);
+    setMasterBypass(false);
     setAuditionMode('calibrated');
     showToast(`'${preset.title}' loaded into DSP hardware!`);
   };
 
   const handleApplySavedPreset = (preset: SavedPreset) => {
-    setBands([...preset.bands]);
-    setQMode(preset.qMode);
-    setHpfEnabled(preset.hpfEnabled);
-    setSubBassDb(preset.subBassDb);
-    setClarityDb(preset.clarityDb);
-    setSpatialWidthPct(preset.spatialWidthPct);
-    setActivePresetTitle(preset.title);
-    setActivePresetSlug(preset.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+    setBands([...preset.bands_10]);
+    setQMode(preset.q_mode);
+    setHpfEnabled(preset.hpf_enabled);
+    setActivityMode(preset.activity_mode);
+    setSubBassDb(clampBass(preset.macro_knobs.bass));
+    setClarityDb(clampClarity(preset.macro_knobs.clarity));
+    setSpatialWidthPct(preset.macro_knobs.spatial);
+    setActiveSavedPresetId(preset.id);
+    setActiveCommunityPresetId(null);
+    setActivePresetTitle(preset.name);
+    setActivePresetSlug(preset.share_slug);
+    setActivePodId(null);
+    setMasterBypass(preset.activity_mode === 'flat');
     setAuditionMode('calibrated');
-    showToast(`Loaded '${preset.title}' into active DSP`);
+    showToast(`Loaded '${preset.name}' into active DSP`);
   };
 
   const handleDeleteSavedPreset = (id: string) => {
     setSavedPresets((prev) => prev.filter((p) => p.id !== id));
+    if (activeSavedPresetId === id) {
+      setActiveSavedPresetId(null);
+    }
     showToast('Removed preset from My Presets');
   };
 
   const activeCurveName =
     COMPENSATION_CURVES.find((c) => c.id === activeCurveId)?.name ?? 'Harman 2018';
+  const isSmartMapped = Boolean(deviceMappings[activeDevice.deviceFingerprint]);
 
   return (
     <div className="bg-[#0c0e13] text-[#e2e2ea] flex flex-col min-h-screen relative overflow-x-hidden">
@@ -451,6 +620,7 @@ export default function App() {
           });
         }}
         onToggleAudio={handleToggleAudio}
+        onOpenPrivacy={() => setPrivacyModalOpen(true)}
         onNavigateProfile={() => {
           setActiveTab('community');
           setVaultMode('saved');
@@ -463,10 +633,12 @@ export default function App() {
           {activeTab === 'quick-tuner' && (
             <QuickTunerView
               activeDevice={activeDevice}
+              isSmartMapped={isSmartMapped}
               activePodId={activePodId}
               subBassDb={subBassDb}
               clarityDb={clarityDb}
               spatialWidthPct={spatialWidthPct}
+              bands={bands}
               masterGainDb={masterGainDb}
               abBypassHold={abBypassHold}
               masterBypass={masterBypass}
@@ -475,16 +647,19 @@ export default function App() {
               onSelectPod={handleSelectPod}
               onChangeSubBass={handleChangeSubBass}
               onChangeClarity={handleChangeClarity}
-              onChangeSpatialWidth={setSpatialWidthPct}
+              onChangeSpatialWidth={handleChangeSpatialWidth}
+              onChangeBand={handleChangeBand}
               onChangeMasterGain={setMasterGainDb}
               onAbHoldChange={setAbBypassHold}
               onToggleAudio={handleToggleAudio}
+              onOpenFullProEq={() => setActiveTab('pro-eq')}
             />
           )}
 
           {activeTab === 'hardware' && (
             <HardwareProfilesView
               activeDevice={activeDevice}
+              deviceMappings={deviceMappings}
               auditionMode={auditionMode}
               activeDemoTrack={activeDemoTrack}
               isPlayingAudio={isPlayingAudio}
@@ -594,6 +769,26 @@ export default function App() {
         defaultDevice={activeDevice.name}
         onClose={() => setSaveModalOpen(false)}
         onSave={handleSavePreset}
+      />
+
+      {/* Zero Audio Capture & Local-First Privacy Modal */}
+      <PrivacyTrustModal
+        isOpen={privacyModalOpen}
+        privacy={privacySettings}
+        deviceMappingsCount={Object.keys(deviceMappings).length}
+        savedPresetsCount={savedPresets.length}
+        onToggleTelemetry={() => {
+          setPrivacySettings((prev) => {
+            const next = { ...prev, optInTelemetry: !prev.optInTelemetry };
+            showToast(
+              next.optInTelemetry
+                ? 'Anonymous diagnostics opted in'
+                : 'Anonymous diagnostics disabled',
+            );
+            return next;
+          });
+        }}
+        onClose={() => setPrivacyModalOpen(false)}
       />
 
       {/* Frosted Glass Bottom Navigation */}

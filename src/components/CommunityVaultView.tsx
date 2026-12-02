@@ -42,7 +42,11 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
   const [qrOpen, setQrOpen] = useState(false);
   const [syncingPresetId, setSyncingPresetId] = useState<string | null>(null);
 
-  const shareUrl = `sonicswitch.io/p/${activePresetSlug}`;
+  const shareDisplayUrl = `sonicswitch.app/?p=${activePresetSlug}`;
+  const fullShareUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/?p=${encodeURIComponent(activePresetSlug)}`
+      : `https://${shareDisplayUrl}`;
 
   const filteredPresets = useMemo(() => {
     const list = COMMUNITY_PRESETS.filter(
@@ -54,16 +58,19 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
   }, [selectedCategory, sortBy]);
 
   const handleCopyShareUrl = () => {
-    navigator.clipboard?.writeText(`https://${shareUrl}`).catch(() => {});
+    navigator.clipboard?.writeText(fullShareUrl).catch(() => {});
     setCopiedUrl(true);
     onNotify('SonicSwitch Deep-Link copied to clipboard!');
     setTimeout(() => setCopiedUrl(false), 2000);
   };
 
-  const handleSocialShare = (platform: 'discord' | 'reddit', presetTitle?: string) => {
+  const handleSocialShare = (platform: 'discord' | 'reddit', presetTitle?: string, slug?: string) => {
     const title = presetTitle ?? activePresetTitle;
-    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const url = `https://sonicswitch.io/p/${slug}`;
+    const code = slug ?? activePresetSlug;
+    const url =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}/?p=${encodeURIComponent(code)}`
+        : `https://sonicswitch.app/?p=${code}`;
     if (platform === 'discord') {
       navigator.clipboard
         ?.writeText(`**[SonicSwitch DSP Tuning]** ${title}\nImport curve: ${url}`)
@@ -118,7 +125,7 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-pill">
           <span className="w-1.5 h-1.5 rounded-full bg-[#00e476] animate-pulse shadow-[0_0_6px_#00e476]" />
           <span className="font-mono text-[10px] text-[#daffdd] font-medium">
-            142K TUNES SYNCED
+            LOCAL-FIRST SYNC READY
           </span>
         </div>
       </div>
@@ -153,11 +160,11 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
               {activePresetTitle}
             </h2>
             <p className="font-sans text-[13px] text-[#b9cacb] mt-0.5">
-              DSP Slot #01 • Calibrated for Planar Magnetic &amp; In-Ears
+              Share Code: <span className="font-mono text-[#00dbe9]">{activePresetSlug}</span> •
+              Zero-Capture Inline DSP
             </p>
           </div>
 
-          {/* Quick Share Link Box */}
           <div className="mt-1 flex flex-col gap-2">
             <div className="flex items-center gap-2 glass-inner p-1.5 rounded-full border border-cyan-400/20">
               <span className="material-symbols-outlined text-[#00f0ff]/80 text-[16px] pl-2">
@@ -167,7 +174,7 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
                 aria-label="Shareable Preset URL"
                 readOnly
                 type="text"
-                value={shareUrl}
+                value={shareDisplayUrl}
                 className="bg-transparent font-mono text-[11px] text-[#dbfcff] flex-1 min-w-0 outline-none select-all"
               />
               <button
@@ -186,7 +193,6 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
               </button>
             </div>
 
-            {/* Social Blast & QR Modal Trigger Buttons */}
             <div className="grid grid-cols-3 gap-2 pt-1">
               <button
                 type="button"
@@ -233,7 +239,6 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
 
       {vaultMode === 'community' ? (
         <>
-          {/* Filter & Genre Navigation Chips */}
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
               <span className="font-display text-[20px] text-[#e2e2ea] font-semibold tracking-tight">
@@ -270,7 +275,6 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
             </div>
           </div>
 
-          {/* Preset Cards Feed */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
             {filteredPresets.map((preset) => {
               const isApplied = activeCommunityPresetId === preset.id;
@@ -352,7 +356,6 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
                     </div>
                   </div>
 
-                  {/* Mini Visual EQ Curve Preview */}
                   <div className="relative w-full h-16 glass-inner rounded-lg p-1.5 overflow-hidden flex items-end border border-white/5">
                     <div className="absolute inset-0 flex justify-between px-4 opacity-15 pointer-events-none">
                       <div className="w-px h-full bg-[#849495]" />
@@ -400,7 +403,6 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
                     </div>
                   </div>
 
-                  {/* Feature Tags */}
                   <div className="flex flex-wrap items-center gap-1.5">
                     {preset.tags.map((tag) => (
                       <span
@@ -417,13 +419,12 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
                     </span>
                   </div>
 
-                  {/* Card Action Deck */}
                   <div className="flex items-center justify-between pt-1.5 gap-2 border-t border-white/5">
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         aria-label={`Share ${preset.title} to Discord`}
-                        onClick={() => handleSocialShare('discord', preset.title)}
+                        onClick={() => handleSocialShare('discord', preset.title, preset.slug)}
                         className="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-[#b9cacb] hover:text-[#dfb7ff] transition-all border border-white/10 cursor-pointer"
                       >
                         <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -433,7 +434,7 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
                       <button
                         type="button"
                         aria-label={`Share ${preset.title} to Reddit`}
-                        onClick={() => handleSocialShare('reddit', preset.title)}
+                        onClick={() => handleSocialShare('reddit', preset.title, preset.slug)}
                         className="w-8 h-8 rounded-full glass-pill hover:bg-white/10 flex items-center justify-center text-[#b9cacb] hover:text-[#ffb4ab] transition-all border border-white/10 cursor-pointer"
                       >
                         <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -485,7 +486,7 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
               My Saved Presets
             </span>
             <span className="font-mono text-[10px] text-[#dfb7ff]">
-              LOCAL &amp; CLOUD SYNCED
+              ON-DEVICE REPOSITORY
             </span>
           </div>
 
@@ -508,15 +509,15 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h3 className="font-display text-[16px] font-bold text-[#e2e2ea] truncate">
-                        {sp.title}
+                        {sp.name}
                       </h3>
                       <p className="font-mono text-[10px] text-[#849495]">
-                        {sp.device} • {sp.createdAt} • Q: {sp.qMode.toUpperCase()}
+                        {sp.device_display_name} • {sp.activity_mode.toUpperCase()} • {sp.share_slug}
                       </p>
                     </div>
                     <button
                       type="button"
-                      aria-label={`Delete ${sp.title}`}
+                      aria-label={`Delete ${sp.name}`}
                       onClick={() => onDeleteSavedPreset(sp.id)}
                       className="w-8 h-8 rounded-full glass-pill flex items-center justify-center text-[#849495] hover:text-[#ffb4ab] cursor-pointer shrink-0"
                     >
@@ -524,9 +525,8 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
                     </button>
                   </div>
 
-                  {/* Mini 10-band bar preview */}
                   <div className="h-10 glass-inner rounded-lg px-2 py-1 flex items-center justify-between gap-1">
-                    {sp.bands.map((g, i) => {
+                    {sp.bands_10.map((g, i) => {
                       const pct = Math.max(15, Math.min(100, ((g + 12) / 24) * 100));
                       return (
                         <div key={i} className="flex-1 h-full flex items-end justify-center">
@@ -543,7 +543,8 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
 
                   <div className="flex items-center justify-between pt-1 border-t border-white/5">
                     <span className="font-mono text-[10px] text-[#b9cacb]">
-                      {sp.hpfEnabled ? 'HPF 80Hz ON' : 'Full-Range'}
+                      {sp.hpf_enabled ? 'HPF 80Hz ON' : 'Full-Range'} • Preamp{' '}
+                      {sp.preamp_db.toFixed(1)} dB
                     </span>
                     <button
                       type="button"
@@ -593,7 +594,6 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
               Direct DSP injection for iOS, Android, and Steam Deck
             </p>
 
-            {/* Cybernetic QR Framing Card */}
             <div className="relative p-4 rounded-lg glass-inner flex items-center justify-center shadow-inner border border-cyan-400/30">
               <span className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#00f0ff]" />
               <span className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-[#00f0ff]" />
@@ -628,7 +628,7 @@ export const CommunityVaultView: React.FC<CommunityVaultViewProps> = ({
 
             <div className="mt-4 flex items-center gap-1.5 text-[#00e476] font-mono text-[10px]">
               <span className="w-2 h-2 rounded-full bg-[#00e476] animate-pulse shadow-[0_0_6px_#00e476]" />
-              READY TO BROADCAST (LOW-LATENCY SYNC)
+              READY TO BROADCAST ({activePresetSlug})
             </div>
           </div>
         </div>

@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { TUNER_PRESET_PODS } from '../data/audioData';
+import { FREQ_BANDS, TUNER_PRESET_PODS } from '../data/audioData';
 import { HardwareProfile, TunerPresetPod } from '../types/audio';
 
 interface QuickTunerViewProps {
   activeDevice: HardwareProfile;
+  isSmartMapped: boolean;
   activePodId: string | null;
   subBassDb: number;
   clarityDb: number;
   spatialWidthPct: number;
+  bands: number[];
   masterGainDb: number;
   abBypassHold: boolean;
   masterBypass: boolean;
@@ -17,9 +19,11 @@ interface QuickTunerViewProps {
   onChangeSubBass: (db: number) => void;
   onChangeClarity: (db: number) => void;
   onChangeSpatialWidth: (pct: number) => void;
+  onChangeBand: (index: number, gainDb: number) => void;
   onChangeMasterGain: (db: number) => void;
   onAbHoldChange: (holding: boolean) => void;
   onToggleAudio: () => void;
+  onOpenFullProEq: () => void;
 }
 
 interface RotaryDialProps {
@@ -58,8 +62,6 @@ const RotaryDial: React.FC<RotaryDialProps> = ({
   const arcSpan = 210;
   const dashOffset = arcSpan * (1 - norm);
 
-  // Compute indicator dot position along circle r=39 in rotated SVG (-90deg CSS)
-  // Arc starts at 0 deg (top after -90deg CSS rotation) and sweeps 270deg (~210/245 of circumference)
   const angleRad = norm * Math.PI * 1.65;
   const cx = 50 + 39 * Math.cos(angleRad);
   const cy = 50 + 39 * Math.sin(angleRad);
@@ -184,10 +186,12 @@ const RotaryDial: React.FC<RotaryDialProps> = ({
 
 export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
   activeDevice,
+  isSmartMapped,
   activePodId,
   subBassDb,
   clarityDb,
   spatialWidthPct,
+  bands,
   masterGainDb,
   abBypassHold,
   masterBypass,
@@ -197,32 +201,27 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
   onChangeSubBass,
   onChangeClarity,
   onChangeSpatialWidth,
+  onChangeBand,
   onChangeMasterGain,
   onAbHoldChange,
   onToggleAudio,
+  onOpenFullProEq,
 }) => {
   const sliderTrackRef = useRef<HTMLDivElement>(null);
+  const draggingFaderIdx = useRef<number | null>(null);
   const [draggingSlider, setDraggingSlider] = useState(false);
+  const [proDrawerOpen, setProDrawerOpen] = useState(false);
 
   const effectiveBypass = masterBypass || abBypassHold;
 
-  // Map -60..+6 dB non-linearly so 0 dB sits around 78% just like Stitch UI
   const dbToPct = (db: number): number => {
-    if (db >= 0) {
-      return 78 + (db / 6) * 22;
-    }
+    if (db >= 0) return 78 + (db / 6) * 22;
     return ((db + 60) / 60) * 78;
   };
 
   const pctToDb = (pct: number): number => {
     const clamped = Math.max(0, Math.min(100, pct));
-    let raw: number;
-    if (clamped >= 78) {
-      raw = ((clamped - 78) / 22) * 6;
-    } else {
-      raw = (clamped / 78) * 60 - 60;
-    }
-    // Gentle 0 dB detent snap
+    const raw = clamped >= 78 ? ((clamped - 78) / 22) * 6 : (clamped / 78) * 60 - 60;
     if (Math.abs(raw) < 0.7) return 0;
     return Math.round(raw * 2) / 2;
   };
@@ -246,11 +245,18 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
     };
   }, [draggingSlider]);
 
+  const updateDrawerFader = (idx: number, clientY: number, el: HTMLDivElement) => {
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    const gain = (0.5 - ratio) * 24;
+    const stepped = Math.round(gain * 2) / 2;
+    onChangeBand(idx, Math.max(-12, Math.min(12, stepped)));
+  };
+
   const masterPct = dbToPct(masterGainDb);
 
-  // Dynamic EQ curve coordinates inside 300x80 viewBox based on 3 macro dials
-  const subY = Math.max(8, Math.min(68, 40 - subBassDb * 2.2));
-  const clarityY = Math.max(8, Math.min(68, 40 - clarityDb * 2.4));
+  const subY = Math.max(8, Math.min(68, 40 - subBassDb * 2.5));
+  const clarityY = Math.max(8, Math.min(68, 40 - clarityDb * 2.8));
   const widthY = Math.max(10, Math.min(65, 45 - (spatialWidthPct / 100) * 28));
   const curveD = `M 0,${Math.min(70, subY + 12)} Q 35,${subY} 70,${subY} T 150,${clarityY} T 215,${widthY} T 300,${Math.min(70, widthY + 18)}`;
   const areaD = `${curveD} L 300,80 L 0,80 Z`;
@@ -270,7 +276,7 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
                 className="material-symbols-outlined text-[#00f0ff] text-[22px] drop-shadow-[0_0_8px_rgba(0,240,255,0.7)]"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
-                headphones
+                {activeDevice.category === 'speaker' ? 'speaker' : 'headphones'}
               </span>
             </div>
             <div className="flex flex-col min-w-0">
@@ -282,6 +288,7 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
               </div>
               <span className="font-mono text-[10px] sm:text-[11px] text-[#b9cacb] uppercase tracking-wider truncate">
                 {activeDevice.shortSpec}
+                {isSmartMapped ? ' • SMART MEMORY' : ''}
               </span>
             </div>
           </div>
@@ -327,7 +334,7 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
         </div>
       </section>
 
-      {/* Activity Profiles Carousel */}
+      {/* Activity Modes Carousel */}
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-1.5">
@@ -335,13 +342,13 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
               graphic_eq
             </span>
             <span className="font-mono text-[11px] text-[#b9cacb] uppercase tracking-widest font-semibold">
-              Tuning Preset Pods
+              Activity Modes
             </span>
           </div>
           <span className="font-mono text-[10px] text-[#00dbe9] tracking-wider">HARMAN ADAPT</span>
         </div>
 
-        <div className="flex gap-3 overflow-x-auto pb-1 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 no-scrollbar snap-x snap-mandatory">
+        <div className="flex gap-3 overflow-x-auto pb-1 -mx-4 px-4 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-5 no-scrollbar snap-x snap-mandatory">
           {TUNER_PRESET_PODS.map((pod) => {
             const isActive = activePodId === pod.id;
             const accentIconColor =
@@ -351,14 +358,16 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
                   ? 'text-[#dfb7ff]'
                   : pod.accent === 'blue'
                     ? 'text-[#00dbe9]'
-                    : 'text-[#00e476]';
+                    : pod.accent === 'emerald'
+                      ? 'text-[#00e476]'
+                      : 'text-[#b9cacb]';
 
             return (
               <button
                 key={pod.id}
                 type="button"
                 onClick={() => onSelectPod(pod)}
-                className={`snap-start shrink-0 w-64 lg:w-auto text-left p-4 rounded-xl backdrop-blur-xl flex flex-col justify-between gap-3 relative overflow-hidden cursor-pointer transition-all active:scale-[0.98] ${
+                className={`snap-start shrink-0 w-60 lg:w-auto text-left p-3.5 rounded-xl backdrop-blur-xl flex flex-col justify-between gap-2.5 relative overflow-hidden cursor-pointer transition-all active:scale-[0.98] ${
                   isActive
                     ? 'bg-[#191c23]/80 border border-cyan-400/45 shadow-[0_8px_32px_rgba(0,240,255,0.16)]'
                     : 'bg-[#191c23]/60 border border-white/10 hover:border-cyan-400/35 hover:bg-[#191c23]/75 shadow-[0_8px_24px_rgba(0,0,0,0.4)]'
@@ -376,16 +385,16 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
 
                 <div className="flex items-start justify-between relative z-10 w-full">
                   <div
-                    className={`w-9 h-9 rounded-xl backdrop-blur-md flex items-center justify-center ${
+                    className={`w-8 h-8 rounded-xl backdrop-blur-md flex items-center justify-center ${
                       isActive
                         ? 'bg-[#00f0ff]/20 border border-[#00f0ff]/40 text-[#00f0ff] shadow-[0_0_16px_rgba(0,240,255,0.4)]'
                         : `bg-white/5 border border-white/10 ${accentIconColor}`
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[20px]">{pod.icon}</span>
+                    <span className="material-symbols-outlined text-[18px]">{pod.icon}</span>
                   </div>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-wider whitespace-nowrap ${
+                    className={`px-2 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-wider whitespace-nowrap ${
                       isActive
                         ? 'bg-[#00f0ff] text-[#00363a] font-bold shadow-[0_0_12px_rgba(0,240,255,0.6)]'
                         : 'bg-white/10 border border-white/10 text-[#b9cacb]'
@@ -396,21 +405,21 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
                 </div>
 
                 <div className="relative z-10">
-                  <div className="font-display text-[17px] text-white font-bold leading-tight">
+                  <div className="font-display text-[15px] text-white font-bold leading-tight">
                     {pod.name}
                   </div>
-                  <div className="font-sans text-[13px] text-[#b9cacb] mt-0.5 leading-snug">
+                  <div className="font-sans text-[12px] text-[#b9cacb] mt-0.5 leading-snug line-clamp-2">
                     {pod.description}
                   </div>
                 </div>
 
                 <div
-                  className={`flex items-center justify-between pt-1 relative z-10 font-mono text-[10px] w-full ${
-                    isActive ? 'text-[#dbfcff]' : 'text-[#b9cacb]'
+                  className={`flex items-center justify-between pt-1 relative z-10 font-mono text-[9px] w-full gap-1 ${
+                    isActive ? 'text-[#dbfcff]' : 'text-[#849495]'
                   }`}
                 >
-                  <span>{pod.metaLeft}</span>
-                  <span>{pod.metaRight}</span>
+                  <span className="truncate">{pod.metaLeft}</span>
+                  <span className="shrink-0">{pod.metaRight}</span>
                 </div>
               </button>
             );
@@ -440,11 +449,11 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
 
           <div className="grid grid-cols-3 gap-2 items-center py-1">
             <RotaryDial
-              label="Sub-Bass"
-              subLabel="60Hz Shelf"
+              label="Bass"
+              subLabel="80–120Hz Shelf"
               value={subBassDb}
-              min={-12}
-              max={12}
+              min={-9}
+              max={9}
               step={0.5}
               unit="dB"
               color="#00f0ff"
@@ -456,10 +465,10 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
             />
             <RotaryDial
               label="Clarity"
-              subLabel="2.5kHz Bell"
+              subLabel="2.5–4kHz Peak"
               value={clarityDb}
-              min={-12}
-              max={12}
+              min={-8}
+              max={8}
               step={0.5}
               unit="dB"
               color="#dfb7ff"
@@ -470,8 +479,8 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
               onChange={onChangeClarity}
             />
             <RotaryDial
-              label="3D Width"
-              subLabel="Haas Delay"
+              label="Spatial"
+              subLabel="Width & Air 10k+"
               value={spatialWidthPct}
               min={0}
               max={100}
@@ -601,7 +610,6 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
               </div>
             </div>
 
-            {/* Tactile Hardware Slider Track */}
             <div
               ref={sliderTrackRef}
               role="slider"
@@ -630,7 +638,6 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
                   className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-cyan-500/60 to-cyan-400 rounded-l-full shadow-[0_0_10px_rgba(0,240,255,0.5)]"
                   style={{ width: `${masterPct}%` }}
                 />
-                {/* 0dB Marker */}
                 <div className="absolute left-[78%] top-0 bottom-0 w-0.5 bg-[#00e476]/80" />
               </div>
 
@@ -649,7 +656,6 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
             </div>
           </div>
 
-          {/* A/B Instantaneous Audit Hold Button */}
           <div className="pt-2">
             <button
               type="button"
@@ -698,6 +704,116 @@ export const QuickTunerView: React.FC<QuickTunerViewProps> = ({
           </div>
         </section>
       </div>
+
+      {/* Collapsible 10-Band Pro Drawer (03_FUNCTIONAL_REQUIREMENTS_SCOPE.md) */}
+      <section className="w-full glass-panel rounded-xl overflow-hidden transition-all">
+        <button
+          type="button"
+          onClick={() => setProDrawerOpen((prev) => !prev)}
+          aria-expanded={proDrawerOpen}
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 hover:bg-white/[0.03] transition-colors cursor-pointer"
+        >
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[#dfb7ff] text-[18px]">equalizer</span>
+            <span className="font-display text-[15px] font-semibold text-[#e2e2ea]">
+              10-Band Pro Drawer
+            </span>
+            <span className="font-mono text-[10px] text-[#849495]">32Hz – 16kHz ISO</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] text-[#00dbe9]">
+              {proDrawerOpen ? 'Hide' : 'Expand'}
+            </span>
+            <span
+              className={`material-symbols-outlined text-[18px] text-[#b9cacb] transition-transform ${
+                proDrawerOpen ? 'rotate-180' : ''
+              }`}
+            >
+              expand_more
+            </span>
+          </div>
+        </button>
+
+        {proDrawerOpen && (
+          <div className="px-4 pb-4 pt-1 border-t border-white/5 flex flex-col gap-3">
+            <div className="flex items-end justify-between gap-1 overflow-x-auto no-scrollbar py-2">
+              {FREQ_BANDS.map((band, idx) => {
+                const gain = bands[idx] ?? 0;
+                const topPct = 50 - (gain / 12) * 42;
+                return (
+                  <div key={band.id} className="flex flex-col items-center gap-1.5 min-w-[30px] flex-1">
+                    <span
+                      className={`font-mono text-[10px] tabular-nums ${
+                        gain > 0.2
+                          ? 'text-[#00f0ff]'
+                          : gain < -0.2
+                            ? 'text-[#ffb4ab]'
+                            : 'text-[#849495]'
+                      }`}
+                    >
+                      {gain >= 0 ? '+' : ''}
+                      {gain.toFixed(1)}
+                    </span>
+                    <div
+                      role="slider"
+                      tabIndex={0}
+                      aria-label={`Drawer ${band.label}Hz`}
+                      aria-valuemin={-12}
+                      aria-valuemax={12}
+                      aria-valuenow={gain}
+                      onPointerDown={(e) => {
+                        e.currentTarget.setPointerCapture(e.pointerId);
+                        draggingFaderIdx.current = idx;
+                        updateDrawerFader(idx, e.clientY, e.currentTarget);
+                      }}
+                      onPointerMove={(e) => {
+                        if (draggingFaderIdx.current === idx) {
+                          updateDrawerFader(idx, e.clientY, e.currentTarget);
+                        }
+                      }}
+                      onPointerUp={(e) => {
+                        if (draggingFaderIdx.current === idx) {
+                          e.currentTarget.releasePointerCapture(e.pointerId);
+                          draggingFaderIdx.current = null;
+                        }
+                      }}
+                      onDoubleClick={() => onChangeBand(idx, 0)}
+                      className="relative h-28 w-5 bg-[#090b10]/85 rounded-full flex items-center justify-center border border-white/10 cursor-ns-resize touch-none"
+                    >
+                      <div className="absolute w-full h-0.5 bg-[#00f0ff]/25 top-1/2 -translate-y-1/2" />
+                      <div
+                        style={{ top: `${topPct}%` }}
+                        className={`absolute -translate-y-1/2 w-3.5 h-5 rounded-full pointer-events-none ${
+                          gain > 0.2
+                            ? 'bg-[#00f0ff]/40 border border-[#00f0ff]'
+                            : gain < -0.2
+                              ? 'bg-[#93000a]/60 border border-[#ffb4ab]'
+                              : 'bg-[#282a30] border border-white/20'
+                        }`}
+                      />
+                    </div>
+                    <span className="font-mono text-[9px] text-[#b9cacb]">{band.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10px] text-[#849495]">
+                Synced in real time with Macro Tone Dials
+              </span>
+              <button
+                type="button"
+                onClick={onOpenFullProEq}
+                className="font-mono text-[10px] text-[#00f0ff] hover:underline flex items-center gap-1 cursor-pointer"
+              >
+                Open Full Pro Studio EQ
+                <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 };

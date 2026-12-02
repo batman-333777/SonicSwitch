@@ -10,6 +10,7 @@ interface HeaderProps {
   isPlayingAudio: boolean;
   onToggleBypass: () => void;
   onToggleAudio: () => void;
+  onOpenPrivacy: () => void;
   onNavigateProfile: () => void;
 }
 
@@ -27,6 +28,7 @@ export const Header: React.FC<HeaderProps> = ({
   isPlayingAudio,
   onToggleBypass,
   onToggleAudio,
+  onOpenPrivacy,
   onNavigateProfile,
 }) => {
   const effectiveBypass = masterBypass || abBypassHold;
@@ -90,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               {isPlayingAudio ? 'stop_circle' : 'play_circle'}
             </span>
-            <span className="hidden xs:inline font-mono text-[10px] uppercase tracking-wider font-semibold">
+            <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider font-semibold">
               {isPlayingAudio ? 'STOP AUDIO' : 'AUDITION'}
             </span>
           </button>
@@ -118,6 +120,16 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="font-mono text-[11px] uppercase tracking-wider font-semibold">
               {effectiveBypass ? 'BYPASSED' : 'BYPASS'}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenPrivacy}
+            aria-label="Zero Audio Capture & Privacy Guarantee"
+            title="Zero Audio Capture & Local-First Trust"
+            className="w-9 h-9 rounded-full glass-button flex items-center justify-center text-[#61ff97] hover:border-[#00f982]/40 cursor-pointer shrink-0 transition-all"
+          >
+            <span className="material-symbols-outlined text-[18px]">verified_user</span>
           </button>
 
           <button
